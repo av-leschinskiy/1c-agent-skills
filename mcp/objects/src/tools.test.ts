@@ -13,8 +13,8 @@ import {
 const expectedTools = [
   {
     name: 'find_types',
-    title: 'Найти типы',
-    description: 'Ищет справочники и документы по вхождению строки в техническое имя или синоним. Вызывать, когда точное имя типа ещё неизвестно. Базу не меняет. В ответе JSON сервиса: items и hasMore. hasMore true значит, что совпадений больше, чем в items; страницы продолжения нет, строку поиска уточняют или увеличивают limit. descriptionUrl не открывать. Схему типа запрашивают инструментом describe_type с точным name.',
+    title: 'Find types',
+    description: 'Finds catalogs and documents whose technical name or synonym contains the search string. Use this when the exact type name is unknown. This tool does not modify the database. The service returns a JSON response containing items and hasMore. If hasMore is true, there are more matches than items contains. There is no next page. Refine the search string or increase limit. Do not open descriptionUrl. To retrieve the type schema, call describe_type with the exact name.',
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -24,8 +24,8 @@ const expectedTools = [
   },
   {
     name: 'describe_type',
-    title: 'Описать тип',
-    description: 'Возвращает схему типа: поля, типы значений, обязательность, операции, exchange и rules. Вызывать, когда полное имя типа уже известно, перед поиском ссылок и перед созданием. Базу не меняет. В ответе JSON сервиса. searchUrl и objectUrl не открывать. Ссылку ищут инструментом find_objects по targetType. Объект читают инструментом read_object по type и id. Значения перечисления берут из values[].name. Тело создания собирают по exchange и rules этого ответа.',
+    title: 'Describe type',
+    description: 'Returns the type schema, including fields, their value types, whether they are required, supported operations, exchange, and rules. Once you know the full type name, use this tool before looking up references or creating an object. This tool does not modify the database. The service returns a JSON response. Do not open searchUrl or objectUrl. To look up a reference, call find_objects with the type specified by targetType. To read an object, call read_object with type and id. Use values[].name for enumeration values. Build the creation request body using exchange and rules from this response.',
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -35,8 +35,8 @@ const expectedTools = [
   },
   {
     name: 'find_objects',
-    title: 'Найти объекты',
-    description: 'Ищет объекты для ссылки: у справочника по части наименования, у документа по номеру. Вызывать, чтобы получить id. Базу не меняет. Полное содержимое объекта не возвращает. В ответе JSON сервиса: items и hasMore. hasMore true значит, что совпадений больше, чем в items; страницы продолжения нет, строку поиска уточняют или увеличивают limit. Для ссылки и для чтения нужен id элемента.',
+    title: 'Find objects',
+    description: 'Finds objects to reference by searching for catalog items by part of their name or documents by number. Use this tool to obtain an id. It does not modify the database or return the full contents of an object. The service returns a JSON response containing items and hasMore. If hasMore is true, there are more matches than items contains. There is no next page. Refine the search string or increase limit. Use the id of the matching item to reference or read the object.',
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -46,8 +46,8 @@ const expectedTools = [
   },
   {
     name: 'read_object',
-    title: 'Прочитать объект',
-    description: 'Читает сохранённый объект по уже известным типу и UUID. Базу не меняет. В ответе JSON сервиса шапка и таблицы сохранённого объекта: header и tables.',
+    title: 'Read object',
+    description: 'Reads a saved object using its known type and UUID. This tool does not modify the database. The service returns a JSON response containing the header and tables of the saved object in the header and tables fields.',
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -57,8 +57,8 @@ const expectedTools = [
   },
   {
     name: 'create_object',
-    title: 'Создать объект',
-    description: 'Создаёт элемент справочника или непроведённый документ. Вызывать, когда человек просит создать объект и значения уже собраны из схемы и поиска. Инструмент меняет базу: перед вызовом нужно подтверждение человека. Документ записывается непроведённым. Номер назначает 1С. При успехе номер в поле number, признак проведения posted равен false. Ссылки передают UUID из find_objects, а не наименованиями. Сервер поля не заполняет и суммы не считает. Повтор не ищет уже созданный объект и создаёт ещё один. При отказе текст отказа исправляют новым вызовом или отдают менеджеру. В ответе JSON сервиса.',
+    title: 'Create object',
+    description: 'Creates a catalog item or an unposted document. Use this tool when the user asks to create an object and you have gathered the values using the schema and search results. This tool modifies the database. Obtain confirmation from the user before calling it. The document is saved unposted. 1C assigns the document number. On success, number contains the document number and posted is false. Pass references as UUIDs from find_objects, not as names. The server does not fill in fields or calculate totals. Repeating the call creates another object without checking for one already created. If the request is rejected, use the rejection message to correct the request and call the tool again, or pass the message to the manager. The service returns a JSON response.',
     annotations: {
       readOnlyHint: false,
       destructiveHint: false,
@@ -91,7 +91,7 @@ function serviceWith(outcome: ServiceOutcome): {
   };
 }
 
-test('каталог содержит пять инструментов в заданном порядке и с точными метаданными', () => {
+test('the catalog contains five tools in the specified order with exactly the expected metadata', () => {
   assert.deepEqual(
     toolCatalog.map(({ name, title, description, annotations }) => ({
       name,
@@ -103,7 +103,7 @@ test('каталог содержит пять инструментов в за�
   );
 });
 
-test('схемы строго проверяют корень и пропускают произвольное содержимое объекта', () => {
+test('schemas strictly validate top-level fields and allow arbitrary object contents', () => {
   assert.equal(findTypesSchema.safeParse({ q: 'a', extra: 1 }).success, false);
 
   const value = {
@@ -116,7 +116,7 @@ test('схемы строго проверяют корень и пропуск�
   assert.equal(createObjectSchema.safeParse({ ...value, header: [] }).success, false);
 });
 
-test('поиск типов передаёт отсутствующий limit как undefined и сохраняет успешный текст', async () => {
+test('type search passes undefined for an omitted limit and preserves the successful response text', async () => {
   const text = '{"items":[],"hasMore":true}';
   const fake = serviceWith({ ok: true, text });
 
@@ -128,18 +128,18 @@ test('поиск типов передаёт отсутствующий limit к
   assert.deepEqual(result, { content: [{ type: 'text', text }] });
 });
 
-test('неуспешный исход сервиса становится ошибкой инструмента с тем же текстом', async () => {
-  const fake = serviceWith({ ok: false, text: 'Отказ' });
+test('a service failure produces a tool error with the same text', async () => {
+  const fake = serviceWith({ ok: false, text: 'Request rejected' });
 
   const result = await findTypes({ q: 'a', limit: 0 }, fake.service);
 
   assert.deepEqual(result, {
-    content: [{ type: 'text', text: 'Отказ' }],
+    content: [{ type: 'text', text: 'Request rejected' }],
     isError: true,
   });
 });
 
-test('создание один раз передаёт неизменённые шапку и таблицы', async () => {
+test('object creation sends the header and tables unchanged in a single request', async () => {
   const fake = serviceWith({ ok: true, text: '{"id":"uuid"}' });
   const header = { Поле: null, Число: 1 };
   const tables = { Строки: [{ Ссылка: 'uuid' }] };

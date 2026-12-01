@@ -46,7 +46,7 @@ function serviceWith(
   };
 }
 
-test('сервер регистрирует только каталог с его метаданными и порядком', async (t) => {
+test('the server registers only the tools in the catalog, preserving their metadata and order', async (t) => {
   const fake = serviceWith({ ok: true, text: '{}' });
   const client = await connectedClient(t, fake.service);
 
@@ -68,7 +68,7 @@ test('сервер регистрирует только каталог с ег�
   );
 });
 
-test('поиск типов отдаёт успешный текст модели', async (t) => {
+test('type search returns the service response text to the model on success', async (t) => {
   const text = '{"items":[],"hasMore":true}';
   const fake = serviceWith({ ok: true, text });
   const client = await connectedClient(t, fake.service);
@@ -82,8 +82,8 @@ test('поиск типов отдаёт успешный текст модел�
   assert.equal(Boolean(result.isError), false);
 });
 
-test('отказ сервиса возвращается как ошибка инструмента', async (t) => {
-  const fake = serviceWith({ ok: false, text: 'Отказ' });
+test('a service failure is returned as a tool error', async (t) => {
+  const fake = serviceWith({ ok: false, text: 'Request rejected' });
   const client = await connectedClient(t, fake.service);
 
   const result = await client.callTool({
@@ -91,13 +91,14 @@ test('отказ сервиса возвращается как ошибка и�
     arguments: { q: 'счёт' },
   });
 
-  assert.deepEqual(result.content, [{ type: 'text', text: 'Отказ' }]);
+  assert.deepEqual(result.content, [{ type: 'text', text: 'Request rejected' }]);
   assert.equal(result.isError, true);
 });
 
-test('создание передаёт null и строки', async (t) => {
+test('object creation forwards null values and table rows', async (t) => {
   const fake = serviceWith({ ok: true, text: '{}' });
   const client = await connectedClient(t, fake.service);
+
   const args = {
     type: 't',
     header: { Поле: null, Число: 1 },
@@ -114,7 +115,7 @@ test('создание передаёт null и строки', async (t) => {
   assert.equal(Boolean(result.isError), false);
 });
 
-test('лишний аргумент создания не вызывает HTTP', async (t) => {
+test('object creation rejects an unexpected argument without sending an HTTP request', async (t) => {
   const fake = serviceWith({ ok: true, text: '{}' });
   const client = await connectedClient(t, fake.service);
 
@@ -134,7 +135,7 @@ test('лишний аргумент создания не вызывает HTTP'
   assert.equal(fake.posts.length, 0);
 });
 
-const objectTypesDescription = 'Список справочников и документов сервиса объектов. Приложение подкладывает текст в контекст, чтобы имя типа было известно без вызова find_types. Базу не меняет. В тексте JSON сервиса: items и hasMore. hasMore true значит, что типов больше, чем в items; страницы продолжения нет. descriptionUrl не открывать. Схему типа запрашивают инструментом describe_type с точным name. Если hasMore true, полный перечень этим ресурсом не получить: имя ищут инструментом find_types.';
+const objectTypesDescription = 'Lists the catalog and document types available through the object service. The application includes this text in the context so type names are available without calling find_types. Reading this resource does not modify the database. The JSON response from the service contains items and hasMore. When hasMore is true, additional types exist beyond those listed in items. There is no next page. Do not open descriptionUrl. To retrieve a type schema, call describe_type with the exact name. When hasMore is true, this resource cannot provide the full list. Use find_types to search for a type by name.';
 
 function recordingService(outcome: ServiceOutcome): {
   service: ServiceClient;
@@ -155,7 +156,7 @@ function recordingService(outcome: ServiceOutcome): {
   };
 }
 
-test('ресурс «Типы объектов 1С» отдаёт список типов сервиса для контекста', async (t) => {
+test('the "Типы объектов 1С" resource returns the service type list for the model context', async (t) => {
   const text = '{"items":[{"name":"Документ.Счёт","title":"Счёт","kind":"document"}],"hasMore":true}';
   const fake = recordingService({ ok: true, text });
   const client = await connectedClient(t, fake.service);
@@ -166,7 +167,7 @@ test('ресурс «Типы объектов 1С» отдаёт список �
   assert.deepEqual(listed.resources, [{
     uri: 'objects://types',
     name: 'Типы объектов 1С',
-    title: 'Типы объектов 1С',
+    title: '1C Object Types',
     description: objectTypesDescription,
     mimeType: 'application/json',
   }]);
@@ -183,8 +184,8 @@ test('ресурс «Типы объектов 1С» отдаёт список �
   }]);
 });
 
-test('отказ сервиса не отдаёт список типов как успешный ресурс', async (t) => {
-  const text = 'Сервис объектов недоступен. Это не отказ записи.';
+test('reading the type list fails when the service returns an error', async (t) => {
+  const text = 'The object service is unavailable. This error does not indicate that a write was rejected.';
   const fake = recordingService({ ok: false, text });
   const client = await connectedClient(t, fake.service);
 

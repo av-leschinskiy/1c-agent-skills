@@ -12,9 +12,11 @@ export type PublicationSource = {
 };
 
 /**
- * Публикация базы из переменных окружения записи MCP в конфиге харнесса:
- * ONEC_HTTP_URL — адрес публикации без завершающего «/» (сервис — ${url}/hs/objects),
- * ONEC_USER — пользователь 1С, ONEC_PASSWORD — пароль, если он есть.
+ * Reads the infobase publication settings from the environment variables
+ * configured for the MCP server in the harness configuration.
+ * ONEC_HTTP_URL is the publication URL. Trailing slashes are removed.
+ * The service endpoint is `${url}/hs/objects`.
+ * ONEC_USER is the 1C username, and ONEC_PASSWORD is the optional password.
  */
 export function createEnvPublicationSource(
   env: Record<string, string | undefined>,

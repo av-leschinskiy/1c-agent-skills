@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import { createEnvPublicationSource } from './publication.js';
 
-test('публикация берётся из окружения, завершающий «/» срезается', async () => {
+test('reads the publication settings from the environment and removes the trailing slash', async () => {
   const source = createEnvPublicationSource({
     ONEC_HTTP_URL: 'http://localhost/base/',
     ONEC_USER: 'Администратор',
@@ -15,7 +15,7 @@ test('публикация берётся из окружения, заверш�
   });
 });
 
-test('пароль необязателен', async () => {
+test('the password is optional', async () => {
   const source = createEnvPublicationSource({
     ONEC_HTTP_URL: 'http://localhost/base',
     ONEC_USER: 'Администратор',
@@ -26,7 +26,7 @@ test('пароль необязателен', async () => {
   });
 });
 
-test('без адреса или пользователя публикации нет', async () => {
+test('returns no publication if the URL is missing or invalid or the username is missing', async () => {
   for (const env of [
     {},
     { ONEC_USER: 'Администратор' },

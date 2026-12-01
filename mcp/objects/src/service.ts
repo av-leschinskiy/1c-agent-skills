@@ -1,6 +1,6 @@
 import type { PublicationSource } from './publication.js';
 
-export const UNAVAILABLE_TEXT = 'Сервис объектов недоступен. Это не отказ записи.';
+export const UNAVAILABLE_TEXT = 'The object service is unavailable. This does not indicate that the write was rejected.';
 export const DEFAULT_TIMEOUT_MS = 60000;
 
 export type ServiceOutcome =

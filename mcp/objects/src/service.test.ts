@@ -25,7 +25,7 @@ function response(text: string, status: number): Response {
   return new Response(text, { status });
 }
 
-test('успех 201 возвращает исходное тело', async () => {
+test('a successful HTTP 201 response returns the original body', async () => {
   const body = ' {"number":"0001","posted":false}\n';
   const client = createServiceClient({
     publication,
@@ -37,14 +37,14 @@ test('успех 201 возвращает исходное тело', async () =
   assert.deepEqual(outcome, { ok: true, text: body });
 });
 
-test('ошибка в теле 200 — отказ', async () => {
+test('an error in an HTTP 200 response body is reported as a rejection', async () => {
   const body = JSON.stringify({
     error: {
-      message: 'Объект не прошёл проверку заполнения',
+      message: 'The object failed required field validation',
       code: 'validation_failed',
       details: [
-        { path: 'header.Партнер', message: 'Поле не заполнено' },
-        { path: null, message: 'Пустой отказ' },
+        { path: 'header.Партнер', message: 'The field is empty' },
+        { path: null, message: 'Empty rejection' },
       ],
     },
   });
@@ -56,16 +56,16 @@ test('ошибка в теле 200 — отказ', async () => {
   const outcome = await client.get('/object', { type: 'Документ.Счёт', id: 'x' });
 
   assert.equal(outcome.ok, false);
-  assert.equal(outcome.text, 'Объект не прошёл проверку заполнения\nvalidation_failed\nheader.Партнер: Поле не заполнено\nnull: Пустой отказ');
+  assert.equal(outcome.text, 'The object failed required field validation\nvalidation_failed\nheader.Партнер: The field is empty\nnull: Empty rejection');
   assert.equal(outcome.text.includes(UNAVAILABLE_TEXT), false);
 });
 
-test('HTTP 422 с JSON-ошибкой — отказ', async () => {
+test('an HTTP 422 response with a JSON error is reported as a rejection', async () => {
   const body = JSON.stringify({
     error: {
       code: 'validation_failed',
-      message: 'Объект не прошёл проверку заполнения',
-      details: [{ path: 'header.Партнер', message: 'Поле не заполнено' }],
+      message: 'The object failed required field validation',
+      details: [{ path: 'header.Партнер', message: 'The field is empty' }],
     },
   });
   const client = createServiceClient({
@@ -78,12 +78,12 @@ test('HTTP 422 с JSON-ошибкой — отказ', async () => {
   assert.equal(outcome.ok, false);
   assert.equal(
     outcome.text,
-    'Объект не прошёл проверку заполнения\nvalidation_failed\nheader.Партнер: Поле не заполнено',
+    'The object failed required field validation\nvalidation_failed\nheader.Партнер: The field is empty',
   );
-  assert.equal(outcome.text.includes('Сервис объектов недоступен. Это не отказ записи.'), false);
+  assert.equal(outcome.text.includes('The object service is unavailable. This does not indicate that the write was rejected.'), false);
 });
 
-test('обрыв не раскрывает адрес и не повторяется', async () => {
+test('the client neither exposes the URL nor retries the request when the connection drops', async () => {
   let calls = 0;
   const client = createServiceClient({
     publication,
@@ -99,7 +99,7 @@ test('обрыв не раскрывает адрес и не повторяет
   assert.equal(calls, 1);
 });
 
-test('перенаправление не следуется', async () => {
+test('the client does not follow redirects', async () => {
   let calls = 0;
   let init: RequestInit | undefined;
   const client = createServiceClient({
@@ -118,7 +118,7 @@ test('перенаправление не следуется', async () => {
   assert.deepEqual(outcome, { ok: false, text: UNAVAILABLE_TEXT });
 });
 
-test('таймаут прерывает единственный вызов', async () => {
+test('the timeout aborts the request after a single fetch call', async () => {
   let calls = 0;
   const client = createServiceClient({
     publication,
@@ -128,7 +128,7 @@ test('таймаут прерывает единственный вызов', as
       await new Promise<void>((_resolve, reject) => {
         init?.signal?.addEventListener('abort', () => reject(init.signal?.reason), { once: true });
       });
-      throw new Error('недостижимо');
+      throw new Error('unreachable');
     },
   });
 
@@ -139,7 +139,7 @@ test('таймаут прерывает единственный вызов', as
   assert.equal(DEFAULT_TIMEOUT_MS, 60000);
 });
 
-test('GET кодирует путь и параметры и сохраняет исходное успешное тело', async () => {
+test('GET preserves the encoded path, encodes query parameters, and returns the successful response body unchanged', async () => {
   let actualUrl = '';
   let actualInit: RequestInit | undefined;
   const body = '{"items":[],"hasMore":true}';
@@ -170,7 +170,7 @@ test('GET кодирует путь и параметры и сохраняет 
   assert.equal(JSON.stringify(outcome).includes('secret-ib'), false);
 });
 
-test('GET передаёт пустой q и пропускает undefined limit', async () => {
+test('GET includes an empty q parameter and omits limit when it is undefined', async () => {
   let actualUrl = '';
   const client = createServiceClient({
     publication,
@@ -185,7 +185,7 @@ test('GET передаёт пустой q и пропускает undefined limi
   assert.equal(actualUrl, 'http://127.0.0.1:9/pub/hs/objects/types?q=');
 });
 
-test('POST отправляет JSON с нужным заголовком одним вызовом', async () => {
+test('POST sends JSON with the correct Content-Type header in a single fetch call', async () => {
   let calls = 0;
   let actualInit: RequestInit | undefined;
   const argument = { value: null, count: 2, items: ['один', 3] };
@@ -207,7 +207,7 @@ test('POST отправляет JSON с нужным заголовком одн
   assert.equal(actualInit?.body, JSON.stringify(argument));
 });
 
-test('401 с не-JSON телом считается недоступностью', async () => {
+test('an HTTP 401 response with a non-JSON body is reported as service unavailability', async () => {
   const client = createServiceClient({
     publication,
     fetch: async () => response('not json', 401),
@@ -219,7 +219,7 @@ test('401 с не-JSON телом считается недоступность�
   assert.equal(outcome.text.includes('validation_failed'), false);
 });
 
-test('ошибка чтения тела не раскрывает адрес публикации', async () => {
+test('a response body read error does not expose the publication URL', async () => {
   const brokenResponse = response('{}', 200);
   brokenResponse.text = async () => {
     throw new Error('http://127.0.0.1:9/pub/hs/objects/types');
@@ -235,7 +235,7 @@ test('ошибка чтения тела не раскрывает адрес п
   assert.equal(outcome.text.includes('http://127.0.0.1:9/pub'), false);
 });
 
-test('отказ получения публикации не вызывает fetch', async () => {
+test('the client skips fetch when publication lookup fails', async () => {
   let calls = 0;
   const unavailablePublication: PublicationSource = {
     async get() {
