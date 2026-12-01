@@ -1,42 +1,42 @@
-# Правила проекта 1С
+# 1C Project Rules
 
-Универсальные правила для проекта на платформе 1С:Предприятие. Выше в файле то, что важнее.
+These rules apply to any project on the 1C:Enterprise platform. Higher-priority rules appear earlier in the file.
 
-## 1. Среда
+## 1. Environment
 
-- Не открывай Конфигуратор. Не запускай `1cv8` и `1cv8c` в режиме конфигуратора и не управляй конфигуратором через интерфейс или автоматизацию.
-- Из конфигураторов учитывай только конфигуратор информационной базы этого проекта. Конфигураторы других баз не жди и не трогай.
-- Computer use не используй. Действие на рабочем столе, в окне программы или в диалоге попроси сделать пользователя.
-- Не создавай и не собирай информационные базы. Не выполняй `CREATEINFOBASE`, не создавай файловую базу и не создавай пустую базу. Отдельную базу не готовь. Работай с информационной базой этого проекта.
-- Завершай только сеансы информационной базы этого проекта. Сеансы других баз не завершай.
-- У пользователя информационной базы, под которым запускаешь тесты Vanessa, отключи защиту от опасных действий.
+- Do not open Designer. Do not run `1cv8` or `1cv8c` in Designer mode or control Designer through its user interface or through automation.
+- Only consider Designer instances for this project's infobase. Do not wait for or interact with Designer instances for other infobases.
+- Do not use computer use. Ask the user to perform any action that requires interacting with the desktop, an application window, or a dialog.
+- Do not create or build infobases. Do not run `CREATEINFOBASE`, create a file infobase, or create an empty infobase. Do not prepare a separate infobase. Work with this project's infobase.
+- Only end sessions for this project's infobase. Do not end sessions for other infobases.
+- Disable unsafe action protection for the infobase user account used to run Vanessa tests.
 
-## 2. Состав конфигурации
+## 2. Configuration and Extensions
 
-- Доработки пиши в расширении. Основную конфигурацию меняй только по явной просьбе пользователя.
-- Сам не устанавливай, не загружай и не обновляй расширения. Не загружай `.cfe` и не подключай расширение к базе.
-- Исключение: расширение отключения интернет-поддержки должно быть установлено и применено. Если его нет, установи и примени его без Конфигуратора и без computer use. Если так поставить нельзя, попроси пользователя. Это расширение не отключай и не удаляй.
-- Режим совместимости основной конфигурации и платформенные настройки меняй только по явной просьбе пользователя. `ConfigurationExtensionCompatibilityMode` расширения ставь не выше `CompatibilityMode` основной конфигурации. Если режим расширения выше допустимого, понизь его, чтобы ошибка ушла. Значение `ConfigurationExtensionCompatibilityMode` в XML основной конфигурации не используй как повод повысить режим расширения.
-- Код других расширений не проверяй и не исправляй. Ошибки и правки относятся только к расширению текущей задачи.
-- GUID ссылки на существующий объект метаданных бери из выгрузки. Не подставляй выдуманный идентификатор.
+- Implement customizations in an extension. Change the main configuration only at the user's explicit request.
+- Do not install, load, or update extensions on your own. Do not load a `.cfe` file or attach an extension to the infobase.
+- Exception: The extension that disables Internet support must be installed and applied. If it is missing, install and apply it without using Designer or computer use. If you cannot install it this way, ask the user to do so. Do not disable or remove this extension.
+- Change the main configuration's compatibility mode or the platform settings only at the user's explicit request. Set the extension's `ConfigurationExtensionCompatibilityMode` no higher than the main configuration's `CompatibilityMode`. If the extension's mode exceeds the allowed value, lower it to resolve the error. Do not use the `ConfigurationExtensionCompatibilityMode` value in the main configuration's XML as a reason to raise the extension's mode.
+- Do not review or fix code in other extensions. Limit error investigation and fixes to the extension for the current task.
+- When referencing an existing metadata object, use its GUID from the configuration export. Do not invent an identifier.
 
-## 3. Правки
+## 3. Edits
 
-- Меняй только то, что нужно задаче. Не рефактори и не форматируй соседний код.
-- Модуль на тысячи строк правь точечно, без массового переформатирования.
-- Отчеты по умолчанию делай на механизме СКД.
+- Change only what the task requires. Do not refactor or reformat surrounding code.
+- When editing a module with thousands of lines, make targeted changes and avoid reformatting the module as a whole.
+- Use the data composition system for reports by default.
 
-## 4. Репозиторий, файлы и язык
+## 4. Repository, Files, and Language
 
-- Не коммить, пока пользователь явно не попросит.
-- Файлы `.md`, тесты и инфраструктуру добавляй только по просьбе пользователя.
-- Новые XML и BSL сохраняй в UTF-8 с BOM и с переводами строк CRLF. У существующего файла оставляй его кодировку, его окончания строк и BOM.
-- Документация, комментарии в коде и ответы пользователю пиши по-русски.
-- Имена метаданных пиши по-русски, в том же стиле, что и конфигурация. Букву «ё» в именах метаданных не используй.
-- Длинное тире не используй. В ответах, документации, комментариях и коде BSL ставь дефис `-`.
+- Do not commit until the user explicitly asks you to.
+- Add `.md` files, tests, and infrastructure only at the user's request.
+- Save new XML and BSL files in UTF-8 with a BOM and CRLF line endings. When editing an existing file, preserve its encoding, line endings, and the presence or absence of a BOM.
+- Write documentation, code comments, and responses to the user in Russian.
+- Write metadata names in Russian, following the naming style of the configuration. Do not use the letter “ё” in metadata names.
+- Do not use em dashes. Use a hyphen `-` in responses, documentation, comments, and BSL code.
 
-## 5. Веб-поиск
+## 5. Web Search
 
-- Если ответ опирается на веб-поиск, в этом же сообщении приведи список источников: название или короткое описание и полный URL.
-- Источник должен быть виден в ответе с выводами.
-- В список входят только страницы, на которые опирается ответ.
+- If a response relies on a web search, list the sources in the same message. Give the title or a short description and the full URL for each source.
+- Show the sources in the response that presents the conclusions.
+- List only the pages the response relies on.

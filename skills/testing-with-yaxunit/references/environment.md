@@ -1,9 +1,6 @@
-# Окружение 1С для YAxUnit
+# 1C Environment for YAxUnit
 
-Значения машины живут в проекте, а не в скилле: скилл обновляется `git pull`, и правка
-внутри него конфликтует с обновлением. Скопировать раздел ниже в `AGENTS.md` проекта
-и заполнить вместе с человеком. Если там уже есть раздел «Окружение 1С» от скилла
-`testing-with-vanessa`, дописать недостающие строки в него.
+Keep machine-specific settings in the project. Updating the skill with `git pull` can conflict with local edits to the skill. Copy the section below into the project's `AGENTS.md` and fill it in with the user. If the file already has a “1C Environment” section from the `testing-with-vanessa` skill, add the missing rows to that section.
 
 ```markdown
 ## Окружение 1С
@@ -19,15 +16,13 @@
 | Конфиги запуска | `tests/yaxunit/юнит.json`, `интеграция.json`, `все.json` |
 ```
 
-Пароль, если он есть, передаётся из переменной окружения или вводится человеком; в
-`AGENTS.md`, конфиги и коммиты он не попадает.
+If a password is required, supply it through an environment variable or have the user enter it. Keep it out of `AGENTS.md`, configuration files, and commits.
 
-## Команды
+## Commands
 
-Образцы — для Windows и файловой базы. Проверить каждую на своей базе и при расхождении
-записать рабочий вариант в `AGENTS.md` проекта рядом с таблицей.
+These examples assume Windows and a file-based infobase. Verify each command against your infobase. If you need to adjust a command, record the working version alongside the table in the project's `AGENTS.md`.
 
-Загрузить движок из `.cfe`:
+Load the engine from a `.cfe` file:
 
 ```bat
 "<путь>\1cv8.exe" DESIGNER /F"<база>" /N"<пользователь>" /DisableStartupDialogs ^
@@ -35,7 +30,7 @@
   /UpdateDBCfg -Extension YAXUNIT /Out "<логи>\load-yaxunit.log"
 ```
 
-Загрузить расширение тестов из файлов XML:
+Load the test extension from XML files:
 
 ```bat
 "<путь>\1cv8.exe" DESIGNER /F"<база>" /N"<пользователь>" /DisableStartupDialogs ^
@@ -43,33 +38,29 @@
   /UpdateDBCfg -Extension <Имя> /Out "<логи>\load-tests.log"
 ```
 
-Выгрузить расширение в `.cfe`:
+Export the extension to a `.cfe` file:
 
 ```bat
 "<путь>\1cv8.exe" DESIGNER /F"<база>" /N"<пользователь>" /DisableStartupDialogs ^
   /DumpCfg "<каталог>\<Имя>.cfe" -Extension <Имя> /Out "<логи>\dump.log"
 ```
 
-Снять безопасный режим и защиту от опасных действий — после каждой загрузки, с движка
-и с расширения тестов. Утилита `ibcmd` серверной платформы:
+After each load, disable safe mode and unsafe action protection for both the engine and the test extension. Use the `ibcmd` utility supplied with the server platform:
 
 ```bat
 ibcmd config extension update --db-path="<база>" --user="<пользователь>" ^
   --name=YAXUNIT --safe-mode=no --unsafe-action-protection=no
 ```
 
-Без `ibcmd` — в Предприятии: «Все функции → Стандартные → Управление расширениями
-конфигурации».
+If `ibcmd` is unavailable, open “All functions → Standard → Manage configuration extensions” in 1C:Enterprise.
 
-Запустить тесты:
+Run the tests:
 
 ```bat
 "<путь>\1cv8c.exe" ENTERPRISE /F"<база>" /N"<пользователь>" /DisableStartupDialogs ^
   /C"RunUnitTests=<полный путь к конфигу>.json"
 ```
 
-Клиент закрывается сам при `"closeAfterTests": true`. Результат — файлы `reportPath`
-и `exitCode` из конфига.
+The client closes automatically when `"closeAfterTests": true`. The results are written to the files specified by `reportPath` and `exitCode` in the configuration file.
 
-Linux: те же ключи, путь к платформе вида `/opt/1cv8/x86_64/8.3.xx.xxxx/1cv8`, строки
-переносятся `\`, кавычки — одинарные вокруг параметров с пробелами.
+On Linux, use the same switches with a platform executable path such as `/opt/1cv8/x86_64/8.3.xx.xxxx/1cv8`. Use `\` for line continuations and single quotes around arguments that contain spaces.

@@ -1,67 +1,66 @@
-# Инструменты агента для разработки на 1С
+# Agent Tools for 1C Development
 
-Скиллы, MCP-серверы и порядок работы для AI-агентов (Codex, Claude Code, Cursor и других):
+Skills, MCP servers, and a development workflow for AI agents (Codex, Claude Code, Cursor, and others):
 
-| Что | Зачем |
+| Resource | Purpose |
 | --- | --- |
-| [AGENTSDEFAULT.md](templates/AGENTSDEFAULT.md) | референс `AGENTS.md` для проекта 1С; адаптация при подключении описана в [инструкции](docs/install.md#5-agentsmd-проекта) |
-| [testing-with-yaxunit](skills/testing-with-yaxunit/SKILL.md) | скилл: подключить YAxUnit, писать юнит- и интеграционные тесты в расширении тестов, запускать и читать jUnit |
-| [testing-with-vanessa](skills/testing-with-vanessa/SKILL.md) | скилл: писать сценарии Vanessa Automation по живым формам через MCP Vanessa, запускать пакетно, читать JUnit, статус и Allure |
-| [checking-bsl-code](skills/checking-bsl-code/SKILL.md) | скилл: прогнать доработку через BSL Language Server — ошибки, дефекты кода, уязвимости и стандарты 1С, только по изменённым файлам; скрипт сам скачивает закреплённую версию анализатора |
-| [mcp/objects](mcp/objects) и [extensions/СервисОбъектов](extensions/СервисОбъектов) | MCP-сервер `onec-objects`: агент ищет типы и объекты, читает схему и объект, создаёт элемент справочника или непроведённый документ в вашей базе. Работает через HTTP-сервис расширения `СервисОбъектов` |
-| [mcp/bsl-platform](mcp/bsl-platform/start.mjs) | MCP-сервер `bsl-platform`: справка платформы (синтаксис-помощник) установленной у вас версии — сигнатуры, свойства типов, контекст исполнения. Запускает закреплённую версию [mcp-bsl-platform-context](https://github.com/alkoleft/mcp-bsl-platform-context) |
-| [Superpowers](https://github.com/obra/superpowers) | скиллы разработки от спецификации — brainstorming, планы, TDD, субагенты, проверка перед «готово». В этот репозиторий не входит: инструкция ставит его рядом отдельным клоном последней версии `main` апстрима и обновляет вместе с набором |
-| [docs/workflow.md](docs/workflow.md) | порядок доработки 1С с агентом: что значит каждый шаг Superpowers в 1С, какой уровень теста для чего, что проверить перед «готово» |
+| [AGENTSDEFAULT.md](templates/AGENTSDEFAULT.md) | A reference `AGENTS.md` for a 1C project. The [installation instructions](docs/install.md#5-project-agentsmd) explain how to adapt it during setup. |
+| [testing-with-yaxunit](skills/testing-with-yaxunit/SKILL.md) | A skill for setting up YAxUnit, writing unit and integration tests in the test extension, running the tests, and reading jUnit reports. |
+| [testing-with-vanessa](skills/testing-with-vanessa/SKILL.md) | A skill for writing Vanessa Automation scenarios against live forms through MCP Vanessa, running them in batches, checking run status, and reading JUnit and Allure reports. |
+| [checking-bsl-code](skills/checking-bsl-code/SKILL.md) | A skill for running BSL Language Server on changed files only to check for errors, code defects, vulnerabilities, and violations of 1C standards. The script automatically downloads the pinned analyzer version. |
+| [mcp/objects](mcp/objects) and [extensions/СервисОбъектов](extensions/СервисОбъектов) | The `onec-objects` MCP server lets the agent search for types and objects, read schemas and individual objects, and create a catalog item or an unposted document in your infobase. It uses the HTTP service provided by the `СервисОбъектов` extension. |
+| [mcp/bsl-platform](mcp/bsl-platform/start.mjs) | The `bsl-platform` MCP server provides access to the platform help (Syntax Assistant) for your installed version, including signatures, type properties, and execution contexts. It runs a pinned version of [mcp-bsl-platform-context](https://github.com/alkoleft/mcp-bsl-platform-context). |
+| [Superpowers](https://github.com/obra/superpowers) | Skills for specification-driven development, covering brainstorming, planning, TDD, subagents, and verification before declaring work complete. The setup instructions install Superpowers alongside this repository as a separate clone of the latest upstream `main`. The update instructions update it together with the toolkit. |
+| [docs/workflow.md](docs/workflow.md) | A workflow for making changes to a 1C project with an agent. It explains how each Superpowers step applies to 1C, when to use each test level, and what to check before declaring work complete. |
 
-Знания собраны на курсе «Разработка на 1С с AI-агентами» (Infostart, 2026): занятия
-о MCP-сервере над 1С, YAxUnit и TDD, сценарном тестировании с Vanessa Automation,
-прогоны и разбор домашних работ.
+This material comes from the course “Разработка на 1С с AI-агентами” (Infostart, 2026), including lessons
+on using an MCP server to access 1C, YAxUnit and TDD, and scenario testing with Vanessa Automation,
+as well as homework runs and reviews.
 
-Ничего не привязано к машине и к харнессу. Пути, базы, порты и учётная запись — в разделе
-«Окружение 1С» в `AGENTS.md` вашего проекта и в записи MCP вашего харнесса; агент
-заполняет их вместе с вами.
+The tools work independently of any particular machine or agent harness. Paths, infobases, ports, and the user account
+are specified in the “1C Environment” section of your project's `AGENTS.md` and in your harness's MCP configuration entry.
+The agent fills in these details with you.
 
-## Как подключить и обновить
+## How to Install and Update
 
-Скажите своему агенту:
+Tell your agent:
 
-> Подключи скиллы и MCP из https://github.com/av-leschinskiy/1c-agent-skills по его инструкции.
+> Set up the skills and MCP servers from https://github.com/av-leschinskiy/1c-agent-skills by following the instructions in the repository.
 
-Обновить:
+To update:
 
-> Обнови 1c-agent-skills по его инструкции.
+> Update 1c-agent-skills by following the instructions in the repository.
 
-## Инструкция для агента
+## Instructions for the Agent
 
-- **Подключить** — [docs/install.md](docs/install.md).
-- **Обновить** уже подключённое — [docs/update.md](docs/update.md).
+- **Install** the toolkit by following [docs/install.md](docs/install.md).
+- **Update** an existing installation by following [docs/update.md](docs/update.md).
 
-Коротко: репозиторий подключается клоном git (подмодуль проекта или клон для всех
-проектов), скиллы — ссылками в каталог скиллов харнесса, MCP — записью в его конфиг;
-обновляется через git. Плагины, маркетплейсы, `skill-installer` и копирование файлов не
-использовать.
+Clone the repository with git, either as a project submodule or as a shared clone for all projects.
+Link the skills into the harness's skills directory and add an MCP entry to its configuration.
+Use git for updates. Do not use plugins, marketplaces, or `skill-installer`, or copy files.
 
-## Почему git, а не плагин
+## Why git Instead of a Plugin
 
-Плагин и маркетплейс — тот же git-репозиторий плюс манифест, каталог, версия и кэш у
-каждого харнесса в своём формате. Для набора скиллов и одного MCP-сервера это лишние
-движущиеся части: `SKILL.md` читают все харнессы, запись MCP умеет каждый, а git уже даёт
-версии, историю, ревью и обновление.
+A plugin and its marketplace use the same git repository but add a manifest, a catalog, a version, and a cache,
+each in a harness-specific format. For a set of skills and one MCP server, these are unnecessary moving parts.
+All harnesses can read `SKILL.md` and accept an MCP configuration entry, and git already provides versioning,
+history, review, and updates.
 
-## Проверено
+## Verification
 
-- Скиллы YAxUnit и Vanessa — на прогонах курса (Linux, платформа 8.5, Codex и Claude Code).
-- `checking-bsl-code` — на Linux с Java 21 и со сборкой со встроенной Java; Windows и macOS не проверены.
-- MCP-сервер — тестами (`npm test`) и на курсе в составе расширения учебного проекта.
-- `bsl-platform` — по протоколу MCP на Linux с Java 17 и справкой платформы 8.5; та же
-  версия сервера — на прогонах курса.
-- Superpowers — на прогонах курса (v7.0.1) вместе со скиллами 1С; подключается последняя
-  версия апстрима, более новые со скиллами 1С отдельно не проверяются.
-- Расширение `СервисОбъектов` загружено и проверено запросами на платформе 8.5 (Linux);
-  на 8.3.24–8.3.27 подтвердите на своей базе и сообщите, если что-то не так.
-- Подключение по [docs/install.md](docs/install.md) — агентом Codex в проект с нуля: скиллы,
-  MCP и расширение, затем доработка с проверкой через `onec-objects` и BSL LS.
+- The YAxUnit and Vanessa skills were tested during the course on Linux with platform version 8.5, using Codex and Claude Code.
+- `checking-bsl-code` was tested on Linux with Java 21 and with the build that bundles Java. Windows and macOS have not been tested.
+- The MCP server was verified with automated tests (`npm test`) and during the course as part of the training project's extension.
+- `bsl-platform` was tested over MCP on Linux with Java 17 and the help files for platform version 8.5. The same
+  server version was used in the course runs.
+- Superpowers v7.0.1 was tested with the 1C skills during the course. Setup installs the latest upstream version.
+  Newer versions are not separately tested with the 1C skills.
+- The `СервисОбъектов` extension was loaded and verified by sending requests on platform version 8.5 (Linux).
+  For versions 8.3.24–8.3.27, verify it in your own infobase and report any problems.
+- Codex followed [docs/install.md](docs/install.md) in a new project to set up the skills, MCP, and the extension,
+  then made a change and verified it with `onec-objects` and BSL LS.
 
-## Лицензия
+## License
 
 [MIT](LICENSE).

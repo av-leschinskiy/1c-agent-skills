@@ -1,11 +1,8 @@
-# Как раскладывать и писать сценарии
+# How to organize and write scenarios
 
-## Критерий приёмки — до кода
+## Define acceptance criteria before writing code
 
-Сценарий пишется из требования, а не из того, что форма показывает сейчас. Сырое
-пожелание сначала доводится с человеком до наблюдаемых значений формы: что ввести, что
-увидеть, где граница. Граница — примерами по обе стороны (9 и 10 единиц, 10 000,00 и
-10 000,01).
+Base the scenario on the requirement, not on what the form currently displays. First, work with the requester to turn a rough request into concrete examples: what to enter, what the form should show, and where the boundary lies. Give examples on both sides of each boundary (9 and 10 units, 10,000.00 and 10,000.01).
 
 ```gherkin
 # language: ru
@@ -27,12 +24,11 @@
 	| '10'         | '50,00'  | '950,00' |
 ```
 
-Каждая строка `Примеров` — отдельный прогон сценария с подставленными значениями
-и отдельный случай в отчёте. Новая граница — новая строка, а не новый сценарий.
+Each row in the `Examples` table runs the scenario once with that row’s values and appears as a separate case in the report. Add a row for each new boundary instead of writing a new scenario.
 
-Все случаи не перебрать. Обязательны границы и типичный случай; остальное — по риску.
+Exhaustive coverage is impractical. Always cover the boundaries and a typical case. Choose additional cases based on risk.
 
-## Каталоги и имена
+## Directories and names
 
 ```text
 features/
@@ -45,27 +41,21 @@ features/
     СоздатьСчетПокупателю.feature
 ```
 
-- Каталоги повторяют разделы конфигурации: сценарий счёта ищут там же, где документ.
-- Один функционал на файл, имя файла — имя функционала: что проверяет, не номер задачи.
-- Повторяющееся начало — экспортный сценарий в `Общее/`, его зовут как шаг.
-- Сценарии — в git рядом с кодом; снимки и отчёты — в каталоге логов.
+- Mirror the configuration sections in the directory structure so that an invoice scenario is easy to find in the same section as the invoice document.
+- Use one feature per file. Name the file after the feature it tests, rather than the task number.
+- Put shared setup steps in an exported scenario in `Общее/` and call it as a step.
+- Keep scenarios in Git alongside the code. Store screenshots and reports in the log directory.
 
-## Наборы прогона
+## Test suites
 
-Набор — каталог или теги. Пакетный запуск принимает каталог или файл сценариев.
-Теги ставятся над `Функционал` (`@Продажи`) и отбираются параметрами Vanessa
-`СписокТеговОтбор` и `СписокТеговИсключение`.
+Define a suite by directory or by tags. A batch run accepts a directory or a single scenario file. Place tags such as `@Продажи` above `Функционал`. Use the Vanessa parameters `СписокТеговОтбор` and `СписокТеговИсключение` to include or exclude tags.
 
-- В MR — сценарии затронутого раздела на свежей базе: два зелёных прогона подряд,
-  красный не сливают.
-- Ночью — весь каталог, утром — отчёт.
+- For an MR, run the scenarios for the affected section on a fresh database. Require two consecutive passing runs before merging.
+- Run the entire directory overnight and review the report in the morning.
 
-## Хороший сценарий
+## What makes a good scenario
 
-- **Ждёт события, а не времени**: `я жду закрытия окна … в течение 20 секунд`, а не
-  пауза.
-- **Создаёт своё**: уникальное значение через переменную, а не первая строка списка
-  и не данные, оставленные другим тестом.
-- **Проверяет значение**: шаг `имеет значение` или `стал равен` после действия. Нажатие
-  кнопки без проверки ничего не доказывает.
-- **Проверяет путь пользователя целиком**: ввод, пересчёт, запись, повторное открытие.
+- **Waits for an event.** Use a step such as `я жду закрытия окна … в течение 20 секунд` to wait up to 20 seconds for the window to close instead of pausing for a fixed interval.
+- **Creates its own test data.** Use a variable to supply a unique value. Avoid relying on the first row in a list or on data left by another test.
+- **Checks the resulting value.** Follow the action with an assertion step such as `имеет значение` (“has the value”) or `стал равен` (“became equal to”). Clicking a button alone proves nothing.
+- **Tests the entire user workflow.** Enter data, recalculate, save, and reopen the document.

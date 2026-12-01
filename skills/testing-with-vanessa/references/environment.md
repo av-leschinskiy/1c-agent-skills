@@ -1,9 +1,6 @@
-# Окружение 1С для Vanessa
+# 1C environment for Vanessa
 
-Значения машины живут в проекте, а не в скилле: скилл обновляется `git pull`, и правка
-внутри него конфликтует с обновлением. Скопировать раздел ниже в `AGENTS.md` проекта
-и заполнить вместе с человеком. Если раздел «Окружение 1С» уже есть от скилла
-`testing-with-yaxunit`, дописать недостающие строки в него.
+Keep machine-specific settings in the project. The skill is updated with `git pull`, and local edits to the skill can conflict with updates. Copy the section below into the project's `AGENTS.md` and fill it in with the user. If `AGENTS.md` already has a “1C environment” section from the `testing-with-yaxunit` skill, add the missing rows to that section.
 
 ```markdown
 ## Окружение 1С
@@ -21,20 +18,15 @@
 | Каталог логов и отчётов (в git не входит) | `logs/vanessa/` |
 ```
 
-Vanessa и `client_mcp` — из релизов на GitHub (`Pr-Mex/vanessa-automation`,
-`onec-client-mcp-devkit`); версии записать рядом с таблицей.
+Get Vanessa and `client_mcp` from their respective GitHub releases (`Pr-Mex/vanessa-automation` and `onec-client-mcp-devkit`). Record their versions next to the table.
 
-Образцы ниже — для Windows и файловой базы. Проверить каждую команду на своей базе и при
-расхождении записать рабочий вариант в `AGENTS.md` проекта.
+The examples below assume Windows and a file-based infobase. Verify each command against your infobase. If a command needs adjustment, record the working command in the project's `AGENTS.md`.
 
-Перед загрузкой расширений и запуском менеджера закрыть клиенты 1С рабочей базы.
+Close all 1C clients connected to the working infobase before loading extensions and starting the test manager.
 
-## База-менеджер (один раз)
+## Test manager infobase (one-time setup)
 
-Менеджер тестирования живёт в отдельной пустой базе: в рабочей базе её стартовые окна
-не дают открыться обработке. Создать базу, загрузить в неё `client_mcp` и снять с него
-безопасный режим и защиту от опасных действий — без этого `client_mcp` не откроет
-feature-файл и не сделает снимок:
+The test manager uses a separate, empty infobase because the startup dialogs in the working infobase prevent the external data processor from opening. Create the manager infobase, load the `client_mcp` extension into it, and disable both safe mode and unsafe action protection for the extension. These settings allow `client_mcp` to open a feature file and take a screenshot.
 
 ```bat
 "<путь>\1cv8.exe" CREATEINFOBASE File="<база-менеджер>"
@@ -45,20 +37,17 @@ ibcmd config extension update --db-path="<база-менеджер>" ^
   --name=client_mcp --safe-mode=no --unsafe-action-protection=no
 ```
 
-Без `ibcmd` — в Предприятии базы-менеджера: «Все функции → Стандартные → Управление
-расширениями конфигурации».
+If `ibcmd` is unavailable, open the manager infobase in 1C:Enterprise mode and change the settings under “All functions → Standard → Manage configuration extensions.”
 
-Защита от опасных действий для базы-менеджера — строкой в `conf.cfg` платформы
-(`C:\Program Files\1cv8\conf\conf.cfg`), иначе на каждом запуске — предупреждение
-безопасности, которое некому подтвердить:
+To disable unsafe action protection for the manager infobase, add the following line to the platform's `conf.cfg` (`C:\Program Files\1cv8\conf\conf.cfg`). Otherwise, every startup displays a security warning that requires someone to acknowledge it.
 
 ```text
 DisableUnsafeActionProtection=.*va-manager.*
 ```
 
-## Профиль клиента тестирования
+## Test client profile
 
-Файл `VAParams-mcp.json` в каталоге логов:
+Place `VAParams-mcp.json` in the log directory.
 
 ```json
 {
@@ -80,10 +69,9 @@ DisableUnsafeActionProtection=.*va-manager.*
 }
 ```
 
-## Запуск для работы агента
+## Starting a session for the agent
 
-Клиент тестирования, затем менеджер с MCP. Оба окна держать открытыми, пока работает
-агент; агента запускать **после** менеджера:
+Start the test client first, then the test manager with MCP enabled. Start the agent **after** the manager. Keep both windows open while the agent is running.
 
 ```bat
 start "" "<путь>\1cv8c.exe" ENTERPRISE /F"<рабочая база>" /N"<пользователь>" ^
@@ -94,17 +82,13 @@ start "" "<путь>\1cv8c.exe" ENTERPRISE /F"<база-менеджер>" /TEST
   /C"QuietInstallVanessaExt;runMcp;mcpPort=48100;VAParams=<логи>\VAParams-mcp.json"
 ```
 
-Клиент закрылся или в базу загрузили расширение — закрыть окно клиента и запустить его
-первой командой снова; менеджер не трогать.
+If the client closes or an extension has been loaded into the infobase, close the client window if it is still open and restart the client with the first command. Leave the manager running.
 
-Запись MCP для агента — HTTP-сервер `vanessa` с адресом из «Окружения 1С» в MCP-конфиге
-харнесса (проектный `.mcp.json` Claude Code, `.cursor/mcp.json`, `.codex/config.toml`
-и другие). Новая сессия агента должна видеть инструменты `vanessa`.
+In the agent harness's MCP configuration, add an HTTP server named `vanessa` using the address from the “1C environment” section. Depending on the harness, the configuration file may be the project's `.mcp.json` for Claude Code, `.cursor/mcp.json`, or `.codex/config.toml`. The `vanessa` tools should be available in a new agent session.
 
-## Пакетный прогон
+## Batch run
 
-Тот же менеджер, но с параметрами прогона вместо MCP. Каждый прогон — в новый каталог
-отчёта:
+Start the same manager with the batch run parameters in place of the MCP parameters. Use a new report directory for each run.
 
 ```bat
 "<путь>\1cv8c.exe" ENTERPRISE /F"<база-менеджер>" /TESTMANAGER /Lru /VLru ^
@@ -113,25 +97,23 @@ start "" "<путь>\1cv8c.exe" ENTERPRISE /F"<база-менеджер>" /TEST
   /C"StartFeaturePlayer;QuietInstallVanessaExt;VAParams=<отчёт>\VAParams.json"
 ```
 
-`VAParams.json` прогона — профиль клиента из `VAParams-mcp.json`, но с портами
-`48050-48099`, чтобы не задеть клиента MCP, и ключи:
+For the batch run's `VAParams.json`, use the client profile from `VAParams-mcp.json`. Set the port range to `48050-48099` to avoid interfering with the MCP client, and add the following keys.
 
-| Ключ | Значение |
+| Key | Value |
 | --- | --- |
-| `КаталогФич` | каталог или файл сценариев |
+| `КаталогФич` | Feature directory or feature file |
 | `ВыполнитьСценарии`, `ЗавершитьРаботуСистемы`, `ЗакрытьTestClientПослеЗапускаСценариев` | `true` |
 | `ДелатьОтчетВФорматеjUnit`, `КаталогВыгрузкиJUnit` | `true`, `<отчёт>\junit` |
 | `ВыгружатьСтатусВыполненияСценариевВФайл`, `ПутьКФайлуДляВыгрузкиСтатусаВыполненияСценариев` | `true`, `<отчёт>\status.txt` |
 | `ДелатьОтчетВФорматеАллюр`, `КаталогВыгрузкиAllure` | `true`, `<отчёт>\allure-results` |
 | `ДелатьСкриншотПриВозникновенииОшибки`, `КаталогВыгрузкиСкриншотов` | `true`, `<отчёт>\screenshots` |
-| `ИспользоватьВнешнююКомпонентуДляСкриншотов`, `СпособСнятияСкриншотовВнешнейКомпонентой` | `true`, `2` — все окна клиента тестирования (0 — весь экран, 1 — текущее окно) |
-| `СписокТеговОтбор`, `СписокТеговИсключение` | теги набора, если отбор не каталогом |
+| `ИспользоватьВнешнююКомпонентуДляСкриншотов`, `СпособСнятияСкриншотовВнешнейКомпонентой` | `true`, `2` for all test client windows (0 for the entire screen, 1 for the current window) |
+| `СписокТеговОтбор`, `СписокТеговИсключение` | Tags for the test suite when filtering by tag instead of by directory |
 
-Снимок при ошибке попадает и во вложения шага Allure. HTML-отчёт строит утилита Allure:
+A screenshot taken on error is also attached to the corresponding Allure step. Generate the HTML report with the Allure CLI.
 
 ```bat
 allure generate "<отчёт>\allure-results" -o "<отчёт>\allure-report" --clean
 ```
 
-Итог прогона — `status.txt` (0 — успех) и JUnit без failures и errors, а не код процесса
-1С: он 0 и при упавшем сценарии. Пустой отчёт — не успех.
+A successful run requires `status.txt` to contain 0 and the JUnit report to contain test results with no failures or errors. The 1C process can exit with code 0 even when a scenario fails. An empty report does not count as a successful run.

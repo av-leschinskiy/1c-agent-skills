@@ -1,102 +1,87 @@
-# Обновление: инструкция для агента
+# Updating: Instructions for the Agent
 
-Человек дал ссылку на этот репозиторий (или назвал его) и попросил обновиться. Ниже —
-что сделать. Первое подключение — [install.md](install.md).
+The user linked to this repository (or named it) and asked for an update. Follow the steps below. For first-time setup, see [install.md](install.md).
 
-Обновление идёт только через git: никаких плагинов, `npx`, скачивания архивов и
-копирования файлов поверх.
+Use Git for updates. Do not use plugins or `npx`, download archives, or copy files over the existing installation.
 
-## 1. Найти подключение
+## 1. Locate the installation
 
-Искать в таком порядке; нашлось несколько — обновить каждое и сказать об этом человеку:
+Check in the following order. If you find multiple installations, update each one and tell the user.
 
-1. **Подмодуль проекта:**
+1. **Project submodule:**
    `git config -f .gitmodules --get-regexp '^submodule\..*\.url$' | grep 1c-agent-skills` —
-   путь подмодуля в имени ключа (`submodule.<путь>.url`).
-2. **Клон для всех проектов:** `~/.agents/vendor/1c-agent-skills`.
-3. **По ссылкам скиллов:** `readlink` у каталогов `testing-with-yaxunit`,
-   `testing-with-vanessa`, `checking-bsl-code` в каталогах скиллов харнесса
-   (таблица в [install.md](install.md#2-скиллы)) — ссылка ведёт в клон.
+   the key name contains the submodule path (`submodule.<путь>.url`).
+2. **Clone shared by all projects:** `~/.agents/vendor/1c-agent-skills`.
+3. **Skill symlinks:** Run `readlink` on `testing-with-yaxunit`,
+   `testing-with-vanessa`, and `checking-bsl-code` in the agent harness’s skill directories
+   (see the table in [install.md](install.md#2-скиллы)). The symlinks point into the clone.
 
-Ничего не нашлось — подключения нет: [install.md](install.md).
+If you find no installation, see [install.md](install.md).
 
-Дальше `<клон>` — найденный путь. Так же найти Superpowers: подмодуль с URL
-`obra/superpowers`, клон `~/.agents/vendor/superpowers` или `readlink` у `brainstorming`;
-дальше `<superpowers>`. Его нет, а ссылки на Superpowers ведут в плагин харнесса —
-Superpowers обновляет плагин, здесь его пропустить.
+In the steps below, `<клон>` stands for the clone path you found. Locate Superpowers the same way: look for a submodule with `obra/superpowers` in its URL, check for a clone at `~/.agents/vendor/superpowers`, or run `readlink` on `brainstorming`. Its path is shown below as `<superpowers>`. If you find no separate installation and the Superpowers symlinks point into a harness plugin, skip the Superpowers steps. The plugin handles its updates.
 
-## 2. Проверить, что клон чист
+## 2. Check that the clone is clean
 
 ```bash
 git -C <клон> status --porcelain
 git -C <superpowers> status --porcelain
 ```
 
-Вывод не пуст — в клоне что-то правили. Не сбрасывать: показать человеку
-`git -C <клон> diff`. Значения машины переносятся в `AGENTS.md` проекта или запись MCP,
-исправление предлагается в этот репозиторий (issue или pull request); после согласия
-человека — `git -C <клон> checkout -- .` и дальше по шагам.
+If a command produces output, the corresponding clone has local changes. Before discarding anything, show the user the output of `git -C <клон> diff`. Move machine-specific values into the project’s `AGENTS.md` or the MCP configuration entry. Propose any fix in this repository through an issue or pull request. Once the user agrees, run `git -C <клон> checkout -- .` and continue.
 
-## 3. Обновить
+## 3. Update
 
-Запомнить ревизии: `OLD=$(git -C <клон> rev-parse HEAD)`,
+Save the current revisions: `OLD=$(git -C <клон> rev-parse HEAD)`,
 `SP_OLD=$(git -C <superpowers> rev-parse HEAD)`.
 
-- **Клон для всех проектов:**
+- **Clone shared by all projects:**
 
   ```bash
   git -C <клон> pull --ff-only
   git -C <superpowers> pull --ff-only
   ```
 
-- **Подмодуль** (в нём отсоединённый HEAD, `pull` не годится):
+- **Submodule** (it has a detached HEAD, so `pull` is unsuitable):
 
   ```bash
   git submodule update --init --remote <путь подмодуля> <путь подмодуля superpowers>
   ```
 
-  В проекте появится изменённая ревизия подмодуля — её коммит в шаге 5.
+  The project will show a change to the submodule revision. Commit it in step 5.
 
-- **Коллега уже обновил подмодуль**, а человек подтянул проект и просит «обновиться»:
-  `git submodule update --init <пути подмодулей>` — встают ревизии из проекта, без `--remote`.
-  `OLD` в этом случае — прежняя ревизия подмодуля из `git diff` проекта или вывода `git pull`.
+- **A colleague has already updated the submodule**, and the user has pulled the project changes and asked to “update”:
+  run `git submodule update --init <пути подмодулей>` to check out the revisions recorded in the project, without `--remote`.
+  In this case, use the previous submodule revision shown in the project’s `git diff` or `git pull` output as `OLD`.
 
-Ни `HEAD` клона, ни `HEAD` Superpowers не изменился — обновлять нечего: сказать человеку и
-закончить.
+If neither the clone’s `HEAD` nor the Superpowers `HEAD` has changed, tell the user there is nothing to update and stop.
 
-## 4. Применить изменения
+## 4. Apply the changes
 
 ```bash
 git -C <клон> diff --stat $OLD HEAD
 git -C <клон> log --oneline $OLD..HEAD
 ```
 
-По изменённым путям:
+Use the changed paths to determine what to do:
 
-| Изменилось | Что сделать |
+| What changed | What to do |
 | --- | --- |
-| `docs/install.md` | перечитать его: в подключении мог появиться новый шаг — выполнить его для уже подключённого |
-| `skills/<имя>/…` | ничего — ссылки смотрят в клон |
-| новый каталог `skills/<имя>` | создать для него ссылку, как в [install.md](install.md#2-скиллы) |
-| удалён каталог `skills/<имя>` | удалить ссылку на него: она теперь битая (`find <каталог скиллов> -xtype l`); чужие битые ссылки не трогать |
-| `mcp/objects/` | пересобрать: `npm --prefix <клон>/mcp/objects ci && npm --prefix <клон>/mcp/objects run build` |
-| `extensions/СервисОбъектов/` | загрузить расширение в базу заново ([install.md, шаг 3.2](install.md#3-mcp-сервер-onec-objects)) и проверить `GET …/hs/objects/types?q=.&limit=5`. Это запись в базу: спросить человека и попросить закрыть сеансы 1С |
-| версия BSL LS в `skills/checking-bsl-code/scripts/bsl-check.mjs` | ничего — новая версия скачается при первом запуске |
-| `mcp/bsl-platform/` | ничего — новая версия сервера скачается при старте; если сервера ещё нет в MCP-конфиге — [install.md, шаг 4](install.md#4-mcp-сервер-bsl-platform) |
-| `docs/workflow.md` | ничего — `AGENTS.md` проекта ссылается на файл; если в нём ещё нет ссылки — добавить по [install.md, шаг 5](install.md#5-agentsmd-проекта) |
+| `docs/install.md` | Read it again. If it adds a setup step, apply that step to the existing installation. |
+| `skills/<имя>/…` | No action needed. The symlinks point into the clone. |
+| New `skills/<имя>` directory | Create a symlink to it as described in [install.md](install.md#2-скиллы). |
+| Removed `skills/<имя>` directory | Remove its symlink, which is now broken (`find <каталог скиллов> -xtype l`). Leave unrelated broken symlinks alone. |
+| `mcp/objects/` | Rebuild it with `npm --prefix <клон>/mcp/objects ci && npm --prefix <клон>/mcp/objects run build`. |
+| `extensions/СервисОбъектов/` | Reload the extension into the database ([install.md, step 3.2](install.md#3-mcp-сервер-onec-objects)) and verify `GET …/hs/objects/types?q=.&limit=5`. Reloading writes to the database, so first ask the user for approval and ask them to close their 1C sessions. |
+| BSL LS version in `skills/checking-bsl-code/scripts/bsl-check.mjs` | No action needed. The new version downloads on the first run. |
+| `mcp/bsl-platform/` | No action needed for an existing installation. The new server version downloads at startup. If the server is missing from the MCP configuration, follow [install.md, step 4](install.md#4-mcp-сервер-bsl-platform). |
+| `docs/workflow.md` | No action needed if the project’s `AGENTS.md` already links to the file. If the link is missing, add it as described in [install.md, step 5](install.md#5-agentsmd-проекта). |
 
-Superpowers: `git -C <superpowers> diff --stat $SP_OLD HEAD -- skills` — новый каталог
-`skills/<имя>` получает ссылку, у удалённого ссылка убирается, как в таблице выше. Что
-поменялось по смыслу — `RELEASE-NOTES.md` Superpowers.
+For Superpowers, run `git -C <superpowers> diff --stat $SP_OLD HEAD -- skills`. As in the table above, create a symlink for each new `skills/<имя>` directory and remove the symlink for each deleted directory. See `RELEASE-NOTES.md` in Superpowers for an explanation of the changes.
 
-Сборка или загрузка расширения отказала — не откатывать клон молча: показать ошибку
-человеку. Откатить можно `git -C <клон> checkout $OLD` (клон) или вернуть ревизию
-подмодуля в проекте.
+If the build fails or the extension fails to load, show the user the error before attempting a rollback. To roll back a clone, run `git -C <клон> checkout $OLD`. For a submodule, restore its previous revision in the project.
 
-## 5. Закрыть
+## 5. Finish up
 
-- Подмодуль: закоммитить в проекте новые ревизии подмодулей по правилам проекта (если
-  правила требуют согласия на коммит — спросить).
-- Рассказать человеку, что изменилось, по `git log --oneline $OLD..HEAD` — своими словами,
-  по смыслу для него, а не списком коммитов, и что ты сделал по таблице шага 4.
-- Изменились скиллы или MCP — **начать новую сессию агента**: харнесс читает их при старте.
+- For submodules, commit the new submodule revisions in the project according to its rules. If the rules require approval before committing, ask the user.
+- Use `git log --oneline $OLD..HEAD` to explain in your own words what changed and what it means for the user. Summarize the changes instead of listing commits, and report which actions you took from the table in step 4.
+- If the skills or MCP changed, **start a new agent session**. The harness loads them at startup.

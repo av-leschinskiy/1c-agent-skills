@@ -1,41 +1,24 @@
-# Подключение: инструкция для агента
+# Setup guide for agents
 
-Человек дал ссылку на этот репозиторий и попросил подключить скиллы и MCP. Ниже — что
-сделать. Обновление уже подключённого — [update.md](update.md).
+The user has given you a link to this repository and asked you to set up the skills and MCP servers. Follow the steps below. To update an existing setup, see [update.md](update.md).
 
-Репозиторий подключается **клоном git** и обновляется **через git**. Механизмы плагинов и
-маркетплейсов харнессов (`/plugin`, `codex plugin`, каталоги Cursor), `skill-installer`,
-npm-пакеты и копирование файлов не использовать: копия не обновляется, а плагин у каждого
-харнесса свой. Клон один, харнесс читает его через ссылки и запись MCP.
+Set up the repository **as a Git clone** and update it **through Git**. Do not use harness plugins or marketplaces (`/plugin`, `codex plugin`, Cursor catalogs), `skill-installer`, npm packages, or file copies. Copied files do not receive updates, and each harness has its own plugin format. Use a single clone and point the harness to it through skill links and MCP configuration entries.
 
-Ты работаешь в каком-то харнессе — подключай для него и спроси человека, нужны ли другие
-харнессы на этой машине. Формат своего MCP-конфига и каталог своих скиллов ты знаешь
-или находишь в документации харнесса; ниже — что туда записать.
+Set up the harness you are running in, then ask the user whether they need any other harnesses on this machine. If you need to look up the MCP configuration format or the skills directory for your harness, consult its documentation. The steps below specify what to put there.
 
-## 0. Осмотреться
+## 0. Check the existing setup
 
-- Уже подключено? Есть подмодуль с URL этого репозитория в `.gitmodules` проекта, клон
-  `~/.agents/vendor/1c-agent-skills` или ссылки на `.../1c-agent-skills/skills/...` в
-  каталогах скиллов — тогда это не подключение, а обновление: [update.md](update.md).
-- Стоит ли у харнесса плагин Superpowers (список плагинов харнесса; у Claude Code —
-  `/plugin`, у Codex — `/plugins`). Если стоит — спросить человека: убрать плагин и
-  подключить Superpowers клоном по шагу 1 (обновляется через git вместе с набором) или
-  оставить плагин и пропустить Superpowers в шагах 1 и 2. Два источника одних скиллов
-  расходятся.
-- Superpowers уже подключён клоном или подмодулем (URL `obra/superpowers` в `.gitmodules`,
-  клон `~/.agents/vendor/superpowers`) — использовать его, второй не заводить.
-- Прочитать `AGENTS.md` (или `CLAUDE.md`) проекта. Если в проекте уже есть свой способ
-  работать с 1С — скрипт или CLI для загрузки расширений, файл с адресом базы, правила
-  каталогов, — команды ниже выполняются **через него**, а не литералами из этого файла.
-  Правила проекта важнее этой инструкции в путях, именах и способе запуска.
+- Check whether the repository is already set up. Look for a submodule with this repository's URL in the project's `.gitmodules`, a clone at `~/.agents/vendor/1c-agent-skills`, or links to `.../1c-agent-skills/skills/...` in the skills directories. If you find any of these, follow the update instructions in [update.md](update.md).
+- Check the harness's plugin list for the Superpowers plugin. In Claude Code, use `/plugin`. In Codex, use `/plugins`. If it is installed, ask the user whether to remove the plugin and set up Superpowers as a clone in step 1 so that Git updates it alongside the toolkit, or keep the plugin and skip Superpowers in steps 1 and 2. Two sources for the same skills can drift apart.
+- If Superpowers is already set up as a clone or submodule (the `obra/superpowers` URL in `.gitmodules`, or a clone at `~/.agents/vendor/superpowers`), reuse it. Do not create a second one.
+- Read the project's `AGENTS.md` (or `CLAUDE.md`). If the project already has a way to work with 1C, such as a script or CLI for loading extensions, a file containing the infobase address, or directory conventions, **use those mechanisms** when running the commands below. The project's rules take precedence over the literal paths, names, and invocation methods in this guide.
 
-## 1. Клон
+## 1. Clone the repository
 
-Спросить человека, где подключать:
+Ask the user where to set it up:
 
-- **в проект** — подмодуль `vendor/1c-agent-skills` (или каталог по правилам проекта):
-  версия фиксируется коммитом проекта, коллеги получают её вместе с репозиторием;
-- **для всех проектов на машине** — клон в `~/.agents/vendor/1c-agent-skills`.
+- **In the project** — use a submodule at `vendor/1c-agent-skills` (or a directory that follows the project's conventions). The project commit pins the version, so colleagues get the same version with the repository.
+- **For all projects on the machine** — clone it to `~/.agents/vendor/1c-agent-skills`.
 
 ```bash
 git submodule add https://github.com/av-leschinskiy/1c-agent-skills.git vendor/1c-agent-skills
@@ -45,126 +28,78 @@ git clone https://github.com/av-leschinskiy/1c-agent-skills.git ~/.agents/vendor
 git clone https://github.com/obra/superpowers.git ~/.agents/vendor/superpowers
 ```
 
-[Superpowers](https://github.com/obra/superpowers) — отдельный клон рядом с этим
-репозиторием, последняя версия ветки `main` апстрима (выпущенные релизы; `dev` — их
-разработка). Обновляется вместе с набором по [update.md](update.md).
+[Superpowers](https://github.com/obra/superpowers) lives in a separate clone alongside this repository. Use the latest commit on the upstream `main` branch, which contains released versions. Development takes place on `dev`. Update Superpowers alongside the toolkit as described in [update.md](update.md).
 
-Дальше `<клон>` — путь к этому репозиторию, `<superpowers>` — к клону Superpowers.
+In the steps below, `<клон>` is the path to this repository and `<superpowers>` is the path to the Superpowers clone.
 
-## 2. Скиллы
+## 2. Skills
 
-Скиллу `checking-bsl-code` нужен Node.js 22+; Java не обязательна — без неё скрипт
-скачает сборку анализатора со встроенной Java.
+The `checking-bsl-code` skill requires Node.js 22+. Java is optional. If Java is unavailable, the script downloads an analyzer build that bundles it.
 
-Для каждого каталога `<клон>/skills/<имя>` и `<superpowers>/skills/<имя>`
-(второе — если Superpowers не оставлен плагином, шаг 0) создать ссылку `<имя>` в каталоге
-скиллов своего харнесса — проектном при подмодуле, пользовательском при клоне для всех
-проектов:
+For each directory matching `<клон>/skills/<имя>` or `<superpowers>/skills/<имя>`, create a link named `<имя>` in your harness's skills directory. Include the Superpowers directories only if the user chose in step 0 to use Superpowers as a clone. Use the project skills directory for a submodule and the user skills directory for a clone shared by all projects:
 
-| Харнесс | В проекте | Для всех проектов |
+| Harness | In the project | For all projects |
 | --- | --- | --- |
-| Codex, Cursor и другие, читающие `.agents/skills` | `.agents/skills` | `~/.agents/skills` |
+| Codex, Cursor, and other harnesses that read `.agents/skills` | `.agents/skills` | `~/.agents/skills` |
 | Claude Code | `.claude/skills` | `~/.claude/skills` |
 
-- **Подмодуль — относительные ссылки** от каталога скиллов
-  (`ln -s ../../vendor/1c-agent-skills/skills/<имя> .agents/skills/<имя>`): абсолютный путь
-  твоей машины у коллег не разрешится. Клон для всех проектов — абсолютные.
-- Один каталог скиллов бывает ссылкой на другой (например, `.claude/skills → .agents/skills`):
-  тогда ссылки создаются один раз, в настоящем каталоге.
-- Windows: `New-Item -ItemType Junction -Path <каталог скиллов>\<имя> -Target <клон>\skills\<имя>`
-  (без прав администратора; junction требует абсолютный путь — для подмодуля предупредить
-  человека, что коллегам на Windows придётся создать ссылки у себя).
-- Каталог с тем же именем уже есть — не перезаписывать: показать человеку и спросить.
-- Если в проекте есть тесты или проверки состава `.agents/skills` — прогнать их; при отказе
-  поправить проверку так, чтобы ссылки в подмодуль считались законными.
+- **For a submodule, use relative links** from the skills directory (`ln -s ../../vendor/1c-agent-skills/skills/<имя> .agents/skills/<имя>`). An absolute path from your machine will not resolve on your colleagues' machines. For a clone shared by all projects, use absolute links.
+- One skills directory may itself be a link to another (for example, `.claude/skills → .agents/skills`). In that case, create the links once, in the directory the link points to.
+- On Windows, use `New-Item -ItemType Junction -Path <каталог скиллов>\<имя> -Target <клон>\skills\<имя>`. This does not require administrator privileges. A junction requires an absolute target path, so when using a submodule, tell the user that colleagues on Windows will need to create the links on their own machines.
+- If a directory with the same name already exists, show it to the user and ask how to proceed before overwriting anything.
+- If the project has tests or checks for the contents of `.agents/skills`, run them. If a check rejects links into the submodule, update it to accept those links.
 
-## 3. MCP-сервер `onec-objects`
+## 3. The `onec-objects` MCP server
 
-Нужны Node.js 22+, база 1С с HTTP-публикацией (Apache или IIS) и права загрузить в неё
-расширение. Если человек не хочет давать агенту запись в базу — этот шаг пропустить.
+You need Node.js 22+, a 1C infobase published over HTTP through Apache or IIS, and permission to load an extension into it. Skip this step if the user does not want to give the agent write access to the infobase.
 
-1. Собрать сервер: `npm --prefix <клон>/mcp/objects ci && npm --prefix <клон>/mcp/objects run build`.
-   Каталоги `node_modules/` и `dist/` в git клона не входят.
-2. Загрузить в базу расширение из `<клон>/extensions/СервисОбъектов` — способом проекта,
-   если он есть (шаг 0), иначе Конфигуратором «Конфигурация → Расширения конфигурации →
-   Загрузить из файлов» или командой
+1. Build the server with `npm --prefix <клон>/mcp/objects ci && npm --prefix <клон>/mcp/objects run build`. Git does not track the `node_modules/` or `dist/` directories in the clone.
+2. Load the extension from `<клон>/extensions/СервисОбъектов` into the infobase using the project's procedure, if it has one (step 0). Otherwise, in Designer, choose “Configuration → Configuration extensions → Load from files” or run
    `1cv8 DESIGNER /F"<база>" /N"<пользователь>" /LoadConfigFromFiles "<клон>/extensions/СервисОбъектов" -Extension СервисОбъектов /UpdateDBCfg -Extension СервисОбъектов`.
-   Перед этим закрыть сеансы 1С базы — попросить человека, принудительно не завершать.
-   XML выгружен в формате 8.3.24; на более новой платформе загрузка выдаёт предупреждение
-   о версии формата — это нормально. Опубликовать HTTP-сервисы расширения
-   («Администрирование → Публикация на веб-сервере», флажок HTTP-сервисов), если
-   публикация их ещё не отдаёт.
-3. Проверить сервис: `GET <адрес публикации>/hs/objects/types?q=.&limit=5` с Basic-авторизацией
-   пользователя 1С отвечает JSON с `items`. 401 — неверный пользователь, 404 — не
-   опубликованы HTTP-сервисы или расширение не загружено.
-4. Добавить в MCP-конфиг харнесса stdio-сервер:
+   Before loading the extension, ask the user to close active 1C sessions for this infobase. Do not force sessions to terminate.
+   The XML was exported in 8.3.24 format. A format version warning is expected when loading it on a newer platform version. If the web publication does not already expose the extension's HTTP services, publish them by selecting the HTTP services checkbox under “Administration → Publish to web server”.
+3. Verify the service. With HTTP Basic authentication using a 1C account, `GET <адрес публикации>/hs/objects/types?q=.&limit=5` should return JSON containing `items`. A 401 indicates an incorrect user. A 404 indicates that the HTTP services have not been published or the extension has not been loaded.
+4. Add a stdio server to the harness's MCP configuration:
 
-   | Поле | Значение |
+   | Field | Value |
    | --- | --- |
-   | имя | `onec-objects` |
-   | команда | `node` |
-   | аргументы | `<клон>/mcp/objects/dist/index.js` |
-   | окружение | `ONEC_HTTP_URL` — адрес публикации без `/` в конце; `ONEC_USER` — пользователь 1С; `ONEC_PASSWORD` — пароль, если есть |
+   | name | `onec-objects` |
+   | command | `node` |
+   | arguments | `<клон>/mcp/objects/dist/index.js` |
+   | environment | `ONEC_HTTP_URL` — publication URL without a trailing `/`; `ONEC_USER` — 1C user; `ONEC_PASSWORD` — password, if any |
 
-   - **Пароль** — только в пользовательском конфиге харнесса или в переменной окружения
-     системы; в файлы проекта под git не попадает.
-   - **Проектный конфиг под git** (при подмодуле) не содержит абсолютных путей твоей
-     машины. Если харнесс не понимает относительный путь к `dist/index.js`, запись — в
-     пользовательском конфиге.
-   - Если проект сам знает адрес базы (скрипт, `stand.json` и т. п.), вместо литералов в
-     конфиге — короткий скрипт-обёртка в проекте: вычисляет `ONEC_HTTP_URL` и `ONEC_USER`,
-     кладёт в `process.env` и делает `import` файла `<клон>/mcp/objects/dist/index.js`.
-5. Проверить в новой сессии: инструмент `find_types` с запросом `.` возвращает типы базы.
-   В текущей сессии проверить можно, запустив сервер вручную и отправив ему `tools/list`
-   по stdio.
+   - Store the **password** only in the harness's user configuration or in a system environment variable. Keep it out of project files tracked by Git.
+   - A **project configuration tracked by Git** (when using a submodule) must not contain absolute paths specific to your machine. If the harness cannot resolve a relative path to `dist/index.js`, put the entry in the user configuration.
+   - If the project already provides the infobase address through a script, `stand.json`, or a similar mechanism, use a short wrapper script in the project instead of hardcoding values in the configuration. Have the wrapper determine `ONEC_HTTP_URL` and `ONEC_USER`, set them in `process.env`, and use `import` to load `<клон>/mcp/objects/dist/index.js`.
+5. Verify the setup in a new session. The `find_types` tool should return infobase types for the query `.`. To check in the current session, start the server manually and send it `tools/list` over stdio.
 
-Сервер Vanessa в этот шаг не входит: его запускает менеджер тестирования, запись
-описана в скилле `testing-with-vanessa`. Движок YAxUnit тоже ставится не здесь: его
-подключает скилл `testing-with-yaxunit` при первом тесте.
+The test manager starts the Vanessa server. Its configuration entry is described in the `testing-with-vanessa` skill. The `testing-with-yaxunit` skill sets up the YAxUnit engine when you run the first test.
 
-## 4. MCP-сервер `bsl-platform`
+## 4. The `bsl-platform` MCP server
 
-Справка платформы — синтаксис-помощник для агента: сигнатуры методов, свойства типов,
-доступность в контексте. Сервер — [alkoleft/mcp-bsl-platform-context](https://github.com/alkoleft/mcp-bsl-platform-context);
-закреплённую версию скачивает и запускает `<клон>/mcp/bsl-platform/start.mjs`. Нужны
-Node.js 22+, Java 17+ и установленная платформа 1С на этой машине: справка берётся из её
-каталога, поэтому совпадает с версией платформы. Нет платформы на машине агента
-(например, она только на сервере) — шаг пропустить и сказать человеку.
+The server gives the agent access to the platform's Syntax Assistant, including method signatures, type properties, and the contexts in which they are available. The server is [alkoleft/mcp-bsl-platform-context](https://github.com/alkoleft/mcp-bsl-platform-context). The script `<клон>/mcp/bsl-platform/start.mjs` downloads and starts the pinned version. It requires Node.js 22+, Java 17+, and a local 1C platform installation. The help files come from the installation directory, so they match the installed platform version. If the platform is unavailable on the agent's machine (for example, it is installed only on the server), skip this step and tell the user.
 
-1. Найти каталог версии платформы — в нём лежат `shcntx_*.hbk`: обычно
-   `/opt/1cv8/x86_64/<версия>` или `C:\Program Files\1cv8\<версия>`. Если в проекте есть
-   свой способ узнать платформу (шаг 0) — через него. Версий несколько — спросить, на какой
-   работает база.
-2. Проверить: `ONEC_PLATFORM_PATH=<каталог> node <клон>/mcp/bsl-platform/start.mjs --check`
-   (Windows: `$env:ONEC_PLATFORM_PATH=...`). Скрипт скачает jar в кэш пользователя и
-   назовёт, чего не хватает: Java или справки.
-3. Добавить в MCP-конфиг харнесса stdio-сервер:
+1. Find the platform version directory containing `shcntx_*.hbk`. It is usually `/opt/1cv8/x86_64/<версия>` or `C:\Program Files\1cv8\<версия>`. If the project has its own way to locate the platform (step 0), use it. If several versions are installed, ask which one the infobase runs on.
+2. Run `ONEC_PLATFORM_PATH=<каталог> node <клон>/mcp/bsl-platform/start.mjs --check` (on Windows, set `$env:ONEC_PLATFORM_PATH=...`). The script downloads the JAR to the user's cache and reports whether Java or the help files are missing.
+3. Add a stdio server to the harness's MCP configuration:
 
-   | Поле | Значение |
+   | Field | Value |
    | --- | --- |
-   | имя | `bsl-platform` |
-   | команда | `node` |
-   | аргументы | `<клон>/mcp/bsl-platform/start.mjs` |
-   | окружение | `ONEC_PLATFORM_PATH` — каталог из п. 1; `JAVA_HOME` — если нужная Java не первая в `PATH` |
+   | name | `bsl-platform` |
+   | command | `node` |
+   | arguments | `<клон>/mcp/bsl-platform/start.mjs` |
+   | environment | `ONEC_PLATFORM_PATH` — directory from step 1; `JAVA_HOME` — set this if the required Java version is not the first one in `PATH` |
 
-   Про абсолютные пути в проектном конфиге — как в шаге 3.4.
-4. Проверить в новой сессии: инструмент `search` с запросом `СтрНайти` возвращает метод.
+   The guidance on absolute paths in project configuration from step 3.4 also applies here.
+4. Verify the setup in a new session. The `search` tool should return the method for the query `СтрНайти`.
 
-## 5. AGENTS.md проекта
+## 5. Project AGENTS.md
 
-Используй [AGENTSDEFAULT.md](../templates/AGENTSDEFAULT.md) как шаблон правил целевого
-проекта 1С. Прочитай его до выполнения шагов, которые меняют базу или расширения:
-при подключении соблюдай уже действующие правила проекта, а при запрете на действие
-попроси пользователя выполнить его.
+Use [AGENTSDEFAULT.md](../templates/AGENTSDEFAULT.md) as the template for the target 1C project's rules. Read it before taking any step that modifies the infobase or its extensions. Follow the project's existing rules during setup. If they prohibit you from performing an action, ask the user to perform it.
 
-Если `AGENTS.md` отсутствует, создай его на основе шаблона. Если уже существует,
-сохрани действующие правила и адаптируй подходящие положения шаблона без полной
-перезаписи. Противоречия с правилами проекта согласуй с пользователем. Это референс:
-ограничения и исключения должны соответствовать способу работы конкретного проекта.
-Шаблон не подключается как скилл и не заменяет инструкции самого набора инструментов.
+If `AGENTS.md` is missing, create it from the template. If it exists, preserve the current rules and adapt the relevant parts of the template without rewriting the whole file. Resolve any conflicts with the user. The template is a reference. Its restrictions and exceptions should reflect how the project works. The template is not installed as a skill and does not replace the toolkit's own instructions.
 
-Добавить в `AGENTS.md` проекта короткую запись — **ссылку, а не копию** команд этого файла:
-копия устареет при первом обновлении.
+Add a short entry to the project's `AGENTS.md` with **a reference to the commands in this file rather than a copy**. A copy will go stale with the first update.
 
 ```markdown
 Внешние инструменты 1С (скиллы, MCP `onec-objects` и `bsl-platform`, расширение
@@ -176,24 +111,18 @@ Node.js 22+, Java 17+ и установленная платформа 1С на 
 `vendor/1c-agent-skills/docs/workflow.md`.
 ```
 
-При клоне для всех проектов пути в записи — к `~/.agents/vendor/1c-agent-skills`.
+For a clone shared by all projects, use paths under `~/.agents/vendor/1c-agent-skills` in the entry.
 
-Раздел «Окружение 1С» (платформа, база, адрес публикации, пользователь, где логи) скиллы
-попросят заполнить при первом использовании; если ты уже узнал эти значения — заполни
-сейчас, без паролей.
+On first use, the skills will ask you to fill in the “1C environment” section with the platform, infobase, publication URL, user, and log locations. If you already have these values, fill them in now. Omit passwords.
 
-## 6. Итог человеку
+## 6. Report back to the user
 
-- Что подключено: ревизии клона и Superpowers (`git -C <путь> log -1 --oneline`; у
-  Superpowers ещё `git -C <superpowers> describe --tags`), ссылки, записи MCP, загружено
-  ли расширение; что пропущено и почему.
-- **Начать новую сессию агента** — скиллы и MCP харнесс читает при старте.
-- Изменения в проекте показать (`git status`) и закоммитить по правилам проекта, если
-  человек просит.
+- Report what you set up. Include the revisions of the toolkit and Superpowers clones (`git -C <путь> log -1 --oneline` and, for Superpowers, also `git -C <superpowers> describe --tags`), the links, the MCP entries, and whether you loaded the extension. Mention anything you skipped and why.
+- **Start a new agent session.** The harness reads skills and MCP configuration at startup.
+- Show the project changes with `git status` and commit them according to the project's rules if the user asks.
 
-## Не делать
+## What to avoid
 
-- Не править файлы в клоне: всё, что зависит от машины, — в `AGENTS.md` проекта и записи MCP.
-- Не класть пароли и токены в `AGENTS.md`, проектные конфиги и коммиты.
-- Не ставить эти скиллы плагином или из маркетплейса параллельно с клоном: два источника
-  одного скилла расходятся.
+- Do not edit files in the clone. Put machine-specific settings in the project's `AGENTS.md` and the MCP entries.
+- Do not put passwords or tokens in `AGENTS.md`, project configuration files, or commits.
+- Do not install these skills through a plugin or marketplace alongside the clone. Two sources for the same skill can drift apart.
