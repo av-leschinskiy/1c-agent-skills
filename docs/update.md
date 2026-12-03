@@ -80,7 +80,7 @@ git -C <клон> log --oneline $OLD..HEAD
 | новый каталог `skills/<имя>` | создать для него ссылку, как в [install.md](install.md#2-скиллы) |
 | удалён каталог `skills/<имя>` | удалить ссылку на него: она теперь битая (`find <каталог скиллов> -xtype l`); чужие битые ссылки не трогать |
 | `mcp/objects/` | пересобрать: `npm --prefix <клон>/mcp/objects ci && npm --prefix <клон>/mcp/objects run build` |
-| `extensions/СервисОбъектов/` | загрузить расширение в базу заново ([install.md, шаг 3.2](install.md#3-mcp-сервер-onec-objects)) и проверить `GET …/hs/objects/types?q=.&limit=5`. Это запись в базу: спросить человека и попросить закрыть сеансы 1С |
+| `extensions/СервисОбъектов/` | загрузить и применить расширение по [install.md, шаг 3.2](install.md#3-mcp-сервер-onec-objects). В `demo_retail` выполнить сразу и после применения проверить оба флажка по шагу 3.2. Для других баз согласовать операцию, если её ещё не поручили, попросить закрыть сеансы 1С и после применения проверить `GET …/hs/objects/types?q=.&limit=5` |
 | версия BSL LS в `skills/checking-bsl-code/scripts/bsl-check.mjs` | ничего — новая версия скачается при первом запуске |
 | `mcp/bsl-platform/` | ничего — новая версия сервера скачается при старте; если сервера ещё нет в MCP-конфиге — [install.md, шаг 4](install.md#4-mcp-сервер-bsl-platform) |
 | `docs/workflow.md` | ничего — `AGENTS.md` проекта ссылается на файл; если в нём ещё нет ссылки — добавить по [install.md, шаг 5](install.md#5-agentsmd-проекта) |
