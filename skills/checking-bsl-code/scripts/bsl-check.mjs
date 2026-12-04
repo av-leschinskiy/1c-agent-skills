@@ -6,9 +6,12 @@
 
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { chmodSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
-import { homedir, platform } from 'node:os';
-import { basename, dirname, join, resolve, sep } from 'node:path';
+import {
+  chmodSync, createWriteStream, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync,
+  readFileSync, renameSync, rmSync, statSync, writeFileSync,
+} from 'node:fs';
+import { homedir, platform, tmpdir } from 'node:os';
+import { basename, dirname, isAbsolute, join, parse, relative, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
@@ -34,8 +37,8 @@ const HELP = `Использование:
   --config <файл>       настройки BSL LS; по умолчанию .bsl-language-server.json текущего
                         каталога, иначе настройки скилла
   --out <каталог>       куда писать отчёты; по умолчанию logs/bsl
-  --changed <ревизия>   показывать замечания только в файлах, изменённых относительно ревизии
-                        git (и новых неотслеживаемых), например main или HEAD
+  --changed <ревизия>   анализировать изменённые и новые модули относительно ревизии git,
+                        например main или HEAD; в отчёте только замечания на изменённых строках
   --fail-on <уровень>   error (по умолчанию), warning, information или hint: с какого уровня
                         замечания дают код 1
   --bsl-ls <путь>       свой BSL LS: .jar (нужна Java 17+) или исполняемый файл;
@@ -187,15 +190,53 @@ async function resolveServer(explicit) {
   return { cmd: launcher, prefix: [] };
 }
 
-function changedFiles(rev) {
-  const git = (gitArgs) => {
-    const run = spawnSync('git', ['-c', 'core.quotepath=off', ...gitArgs], { encoding: 'utf8' });
+function changedLines(rev, sources) {
+  const git = (gitArgs, cwd) => {
+    const run = spawnSync('git', ['--literal-pathspecs', ...gitArgs], {
+      cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+    });
     if (run.error || run.status !== 0) fail(`git ${gitArgs.join(' ')}: ${run.stderr || run.error}`);
     return run.stdout;
   };
   const root = git(['rev-parse', '--show-toplevel']).trim();
-  const names = `${git(['diff', '--name-only', '-z', rev])}\0${git(['ls-files', '-z', '--others', '--exclude-standard'])}`;
-  return new Set(names.split('\0').filter(Boolean).map((name) => normalize(resolve(root, name))));
+  const base = git(['rev-parse', '--verify', '--end-of-options', `${rev}^{commit}`], root).trim();
+  const diff = ['diff', '--find-renames', '--no-ext-diff', '--no-textconv', '--no-color'];
+  const entries = git([...diff, '--name-status', '-z', '--diff-filter=AMRT', base, '--'], root).split('\0');
+  const changes = new Map();
+
+  const modulePath = (name) => {
+    const path = resolve(root, name);
+    if (/\.(bsl|os)$/.test(name) && sources.some((src) => isInside(src, path))
+      && lstatSync(path, { throwIfNoEntry: false })?.isFile()) return normalize(path);
+    return undefined;
+  };
+
+  for (let i = 0; i < entries.length - 1;) {
+    const status = entries[i++][0];
+    const previous = status === 'R' ? entries[i++] : undefined;
+    const name = entries[i++];
+    const path = modulePath(name);
+    if (!path) continue;
+    if (status === 'A' || status === 'T' || (previous && !/\.(bsl|os)$/.test(previous))) {
+      changes.set(path, null);
+      continue;
+    }
+    const paths = previous ? [previous, name] : [name];
+    const patch = git([...diff, '--text', '--unified=0', '--inter-hunk-context=0', base, '--', ...paths], root);
+    const ranges = [];
+    for (const match of patch.matchAll(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm)) {
+      const start = Number(match[1]);
+      const count = Number(match[2] ?? 1);
+      if (count > 0) ranges.push([start, start + count]);
+    }
+    if (ranges.length > 0) changes.set(path, ranges);
+  }
+
+  for (const name of git(['ls-files', '-z', '--others', '--exclude-standard'], root).split('\0')) {
+    const path = modulePath(name);
+    if (path && !changes.has(path)) changes.set(path, null);
+  }
+  return changes;
 }
 
 function normalize(path) {
@@ -203,37 +244,107 @@ function normalize(path) {
   return platform() === 'win32' ? p.toLowerCase() : p;
 }
 
-function readReport(file) {
+function isInside(directory, path) {
+  const rel = relative(directory, path);
+  return rel !== '' && rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel);
+}
+
+function exclusionGlob(path) {
+  const escape = (segment) => segment.replace(/[\[*?{}]/g, (character) => `[${character}]`);
+  if (platform() !== 'win32') return escape(path);
+  // BSL LS передаёт Windows glob путь без диска и начального разделителя.
+  const segments = path.slice(parse(path).root.length).split(sep);
+  return segments.length > 1 ? `**/${segments.slice(1).map(escape).join('/')}` : segments[0];
+}
+
+function excludedPaths(src, changes) {
+  const included = new Set(changes.keys());
+  for (const path of changes.keys()) {
+    let parent = dirname(path);
+    while (parent !== normalize(src) && !included.has(parent)) {
+      included.add(parent);
+      parent = dirname(parent);
+    }
+  }
+
+  const exclusions = [];
+  const dirs = [src];
+  while (dirs.length > 0) {
+    const dir = dirs.pop();
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (!included.has(normalize(path))) {
+        if (entry.isDirectory()) exclusions.push(`${exclusionGlob(path)}/`);
+        else if (entry.isSymbolicLink() || /(?:bsl|os)$/.test(entry.name)) exclusions.push(exclusionGlob(path));
+      } else if (entry.isDirectory()) dirs.push(path);
+    }
+  }
+  return exclusions;
+}
+
+function readJson(file) {
   if (!existsSync(file)) return undefined;
   const text = readFileSync(file, 'utf8').replace(/^﻿/, '');
   return JSON.parse(text);
 }
 
+function analyze(server, src, config, changes) {
+  const temp = mkdtempSync(join(tmpdir(), 'bsl-check-'));
+  try {
+    let runConfig = resolve(config);
+    if (changes) {
+      const settings = readJson(config);
+      settings.excludePaths = [...(settings.excludePaths ?? []), ...excludedPaths(src, changes)];
+      runConfig = join(temp, 'config.json');
+      writeFileSync(runConfig, JSON.stringify(settings));
+    }
+    const run = spawnSync(server.cmd, [...server.prefix, '--analyze', '--srcDir', src,
+      '--reporter', 'json', '--outputDir', temp, '--configuration', runConfig, '--silent'],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const report = readJson(join(temp, 'bsl-json.json'));
+    return { run, report };
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+}
+
 const args = parseArgs(process.argv.slice(2));
 const config = args.config ?? (existsSync('.bsl-language-server.json') ? '.bsl-language-server.json' : DEFAULT_CONFIG);
 if (!existsSync(config)) fail(`нет файла настроек ${config}`);
-const server = await resolveServer(args.bslLs);
-const changed = args.changed ? changedFiles(args.changed) : undefined;
+const sources = args.src.map((src) => resolve(src));
+const changed = args.changed ? changedLines(args.changed, sources) : undefined;
 const failRank = LEVELS.indexOf(args.failOn);
 
 const issues = [];
+let server;
 let files = 0;
-for (const src of args.src) {
-  const srcDir = resolve(src);
-  if (!existsSync(srcDir)) fail(`нет каталога ${src}`);
+for (const srcDir of sources) {
+  if (!existsSync(srcDir) || !statSync(srcDir).isDirectory()) fail(`нет каталога ${srcDir}`);
   const out = resolve(args.out, basename(srcDir));
-  rmSync(out, { recursive: true, force: true });
-  mkdirSync(out, { recursive: true });
-  const run = spawnSync(server.cmd, [...server.prefix, '--analyze', '--srcDir', srcDir,
-    '--reporter', 'json', '--outputDir', out, '--configuration', resolve(config), '--silent'],
-  { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  const report = readReport(join(out, 'bsl-json.json'));
-  if (run.error || !report) {
-    fail(`BSL LS не построил отчёт для ${src} (код ${run.status}): ${(run.stderr || String(run.error ?? '')).trim().slice(-2000)}`);
+  const reportFile = join(out, 'bsl-json.json');
+  rmSync(reportFile, { force: true });
+  const changes = changed && new Map([...changed].filter(([path]) => isInside(srcDir, path)));
+  if (changes?.size === 0) {
+    process.stderr.write(`${srcDir}: нет новых или изменённых строк BSL/OS\n`);
+    continue;
+  }
+  server ??= await resolveServer(args.bslLs);
+  const { run, report } = analyze(server, srcDir, config, changes);
+  if (run.error || run.status !== 0 || !report) {
+    fail(`BSL LS не построил отчёт для ${srcDir} (код ${run.status}): ${(run.stderr || String(run.error ?? '')).trim().slice(-2000)}`);
   }
   for (const info of report.fileinfos ?? []) {
-    const path = fileURLToPath(info.path);
-    if (changed && !changed.has(normalize(path))) continue;
+    const path = info.path.startsWith('file:') ? fileURLToPath(info.path) : resolve(info.path);
+    const ranges = changes?.get(normalize(path));
+    if (changes && ranges === undefined) {
+      fail(`BSL LS проанализировал модуль вне списка изменений: ${path}. Для --changed нужен BSL LS с поддержкой excludePaths.`);
+    }
+    if (ranges) {
+      info.diagnostics = (info.diagnostics ?? []).filter((diagnostic) => {
+        const line = diagnostic.range.start.line + 1;
+        return ranges.some(([start, end]) => line >= start && line < end);
+      });
+    }
     files += 1;
     for (const d of info.diagnostics ?? []) {
       issues.push({
@@ -246,7 +357,9 @@ for (const src of args.src) {
       });
     }
   }
-  process.stderr.write(`Отчёт: ${join(out, 'bsl-json.json')}\n`);
+  mkdirSync(out, { recursive: true });
+  writeFileSync(reportFile, JSON.stringify(report, null, 2));
+  process.stderr.write(`Отчёт: ${reportFile}\n`);
 }
 
 issues.sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)

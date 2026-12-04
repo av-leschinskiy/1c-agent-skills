@@ -7,7 +7,7 @@
 | [AGENTSDEFAULT.md](templates/AGENTSDEFAULT.md) | референс `AGENTS.md` для проекта 1С; адаптация при подключении описана в [инструкции](docs/install.md#5-agentsmd-проекта) |
 | [testing-with-yaxunit](skills/testing-with-yaxunit/SKILL.md) | скилл: подключить YAxUnit, писать юнит- и интеграционные тесты в расширении тестов, запускать и читать jUnit |
 | [testing-with-vanessa](skills/testing-with-vanessa/SKILL.md) | скилл: писать сценарии Vanessa Automation по живым формам через MCP Vanessa, запускать пакетно, читать JUnit, статус и Allure |
-| [checking-bsl-code](skills/checking-bsl-code/SKILL.md) | скилл: прогнать доработку через BSL Language Server — ошибки, дефекты кода, уязвимости и стандарты 1С, только по изменённым файлам; скрипт сам скачивает закреплённую версию анализатора |
+| [checking-bsl-code](skills/checking-bsl-code/SKILL.md) | скилл: проверить новые и изменённые модули через BSL Language Server, получить замечания на строках правки. Скрипт скачивает закреплённую версию анализатора |
 | [mcp/objects](mcp/objects) и [extensions/СервисОбъектов](extensions/СервисОбъектов) | MCP-сервер `onec-objects`: агент ищет типы и объекты, читает схему и объект, создаёт элемент справочника или непроведённый документ в вашей базе. Работает через HTTP-сервис расширения `СервисОбъектов` |
 | [mcp/bsl-platform](mcp/bsl-platform/start.mjs) | MCP-сервер `bsl-platform`: справка платформы (синтаксис-помощник) установленной у вас версии — сигнатуры, свойства типов, контекст исполнения. Запускает закреплённую версию [mcp-bsl-platform-context](https://github.com/alkoleft/mcp-bsl-platform-context) |
 | [Superpowers](https://github.com/obra/superpowers) | скиллы разработки от спецификации — brainstorming, планы, TDD, субагенты, проверка перед «готово». В этот репозиторий не входит: инструкция ставит его рядом отдельным клоном последней версии `main` апстрима и обновляет вместе с набором |
@@ -51,7 +51,7 @@
 ## Проверено
 
 - Скиллы YAxUnit и Vanessa — на прогонах курса (Linux, платформа 8.5, Codex и Claude Code).
-- `checking-bsl-code` — на Linux с Java 21 и со сборкой со встроенной Java; Windows и macOS не проверены.
+- `checking-bsl-code` — на Linux с Java 21 и со сборкой со встроенной Java. На Windows с Java 21 полный запуск и `--changed` проверены на тестовых модулях. macOS не проверена.
 - MCP-сервер — тестами (`npm test`) и на курсе в составе расширения учебного проекта.
 - `bsl-platform` — по протоколу MCP на Linux с Java 17 и справкой платформы 8.5; та же
   версия сервера — на прогонах курса.
