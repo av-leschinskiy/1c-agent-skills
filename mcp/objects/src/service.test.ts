@@ -153,12 +153,12 @@ test('GET кодирует путь и параметры и сохраняет 
   });
 
   const outcome = await client.get(
-    `/type?name=${encodeURIComponent('Документ._ДемоСчетНаОплатуПокупателю')}`,
+    `/type?name=${encodeURIComponent('Документ.Счет_НаОплату')}`,
     { q: 'счёт а', omitted: undefined, limit: 0, empty: '' },
   );
 
   assert.deepEqual(outcome, { ok: true, text: body });
-  assert.equal(actualUrl, 'http://127.0.0.1:9/pub/hs/objects/type?name=%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82._%D0%94%D0%B5%D0%BC%D0%BE%D0%A1%D1%87%D0%B5%D1%82%D0%9D%D0%B0%D0%9E%D0%BF%D0%BB%D0%B0%D1%82%D1%83%D0%9F%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8E&q=%D1%81%D1%87%D1%91%D1%82%20%D0%B0&limit=0&empty=');
+  assert.equal(actualUrl, 'http://127.0.0.1:9/pub/hs/objects/type?name=%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82.%D0%A1%D1%87%D0%B5%D1%82_%D0%9D%D0%B0%D0%9E%D0%BF%D0%BB%D0%B0%D1%82%D1%83&q=%D1%81%D1%87%D1%91%D1%82%20%D0%B0&limit=0&empty=');
   assert.equal(actualUrl.includes('+'), false);
   assert.equal(actualUrl.includes('secret-ib'), false);
   assert.equal(actualInit?.method, 'GET');
