@@ -33,7 +33,7 @@ node <path to this skill>/scripts/bsl-check.mjs --src <extension directory> --ch
 - Reports go to `logs/bsl/` under the current directory (`--out`). Keep this directory out of Git.
 
 On the first run, the script downloads the pinned BSL LS version to the user’s cache and verifies
-its SHA-256 checksum. It downloads the JAR if Java 17+ is available, or a build with bundled Java
+its SHA-256 checksum. It downloads the JAR if Java 21+ is available, or a build with bundled Java
 (about 170 MB) otherwise. To run offline, specify the path to a local copy of BSL LS with
 `--bsl-ls` or the `BSL_LANGUAGE_SERVER` environment variable. Use `--help` for help.
 
