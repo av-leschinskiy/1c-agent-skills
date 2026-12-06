@@ -1,77 +1,79 @@
 ---
 name: checking-bsl-code
 description: >-
-  Проверяет код 1С статическим анализатором BSL Language Server: ошибки, дефекты кода,
-  уязвимости и нарушения стандартов 1С в модулях расширения или конфигурации. Для доработки
-  анализирует изменённые и новые модули, показывает замечания на строках правки.
-  Применять после правки модулей BSL, перед коммитом и перед «Готово», при «проверь код»,
-  «прогони BSL LS», «bsl-language-server», «линтер 1С»,
-  «стандарты 1С», «code smell», «статический анализ», «sonar». Не заменяет проверку модулей
-  платформой и тесты: компиляцию подтверждает Конфигуратор, поведение — YAxUnit и Vanessa.
+  Checks 1C code with the BSL Language Server static analyzer for errors, code smells,
+  vulnerabilities, and violations of 1C standards in extensions and configurations.
+  For a change, it analyzes new and modified modules and reports findings on edited
+  lines. Use after editing BSL modules, before committing,
+  and before marking work as “Done.” Also use for requests such as “check the code,”
+  “run BSL LS,” “bsl-language-server,” “1C linter,” “1C standards,” “code smell,”
+  “static analysis,” or “sonar.” Static analysis complements platform module checks
+  and tests. Designer verifies compilation, and YAxUnit and Vanessa verify behavior.
 ---
 
-# Проверка кода BSL Language Server
+# Checking code with BSL Language Server
 
-## Запуск
+## Running the analyzer
 
 ```bash
-node <каталог этого скилла>/scripts/bsl-check.mjs --src <каталог расширения> --changed <база ветки>
+node <path to this skill>/scripts/bsl-check.mjs --src <extension directory> --changed <base branch>
 ```
 
-- `--src` — корень выгрузки в XML (каталог с `Configuration.xml`): расширение или
-  конфигурация. Можно указать несколько.
-- `--changed main` определяет область проверки по Git относительно указанной ревизии.
-  Для доработки указывай этот параметр. BSL LS получает только изменённые и новые модули
-  из `--src`, включая новые неотслеживаемые файлы. Модули разбираются целиком для
-  контекста. В вывод и JSON-отчёт попадают замечания, которые начинаются на добавленных
-  или заменённых строках. Новые модули проверяются целиком. Если таких строк нет,
-  скрипт пропускает запуск BSL LS. Для полной проверки каталога запусти скрипт без `--changed`.
-- `--fail-on` — с какого уровня код выхода 1; по умолчанию `error`.
-- Настройки — `.bsl-language-server.json` в корне проекта, если он есть, иначе
-  [bsl-language-server.json](bsl-language-server.json) скилла (правила по умолчанию,
-  код на поддержке поставщика без права изменения не проверяется).
-- Отчёты — в `logs/bsl/` текущего каталога (`--out`), каталог в git не идёт.
+- `--src` specifies the root of an extension or configuration exported to XML (the directory
+  containing `Configuration.xml`). You can specify multiple roots.
+- Use `--changed main` to check a change against the specified Git revision. The analyzer
+  reads whole new and modified modules under `--src` for context, including untracked
+  modules. The console and JSON report show findings that start on added or replaced
+  lines. New modules are checked in full. If there are no such lines, the script skips
+  the analyzer. Omit `--changed` to check the whole directory.
+- `--fail-on` sets the minimum severity that triggers exit code 1. The default is `error`.
+- The analyzer uses `.bsl-language-server.json` in the project root if the file exists.
+  Otherwise, it uses the skill’s [bsl-language-server.json](bsl-language-server.json),
+  which applies the default rules and skips vendor-maintained code that cannot be modified.
+- Reports go to `logs/bsl/` under the current directory (`--out`). Keep this directory out of Git.
 
-Первый запуск скачивает закреплённую версию BSL LS в кэш пользователя со сверкой sha256:
-jar при Java 17+, иначе сборку со встроенной Java (около 170 МБ). Без интернета — путь
-к своему BSL LS в `--bsl-ls` или переменной `BSL_LANGUAGE_SERVER`. Справка — `--help`.
+On the first run, the script downloads the pinned BSL LS version to the user’s cache and verifies
+its SHA-256 checksum. It downloads the JAR if Java 17+ is available, or a build with bundled Java
+(about 170 MB) otherwise. To run offline, specify the path to a local copy of BSL LS with
+`--bsl-ls` or the `BSL_LANGUAGE_SERVER` environment variable. Use `--help` for help.
 
-Анализ большой конфигурации идёт минуты; для доработки указывать каталог расширения,
-а не всей конфигурации.
+Analyzing a large configuration can take several minutes. When working on an extension,
+point the analyzer at the extension directory.
 
-## Как читать
+## Reading the output
 
-Строка замечания — `файл:строка:колонка: уровень Код: текст`, последняя строка — итог по
-уровням. Код выхода: 0 — замечаний уровня `--fail-on` и выше нет, 1 — есть, 2 — анализ не
-запустился (текст ошибки в stderr).
+Each finding appears as `file:line:column: severity Code: message`. The final line gives totals
+by severity. Exit code 0 means there are no findings at or above the `--fail-on` threshold,
+1 means there is at least one, and 2 means the analysis failed to start (see stderr for the error).
 
-Описание правила — `https://1c-syntax.github.io/bsl-language-server/diagnostics/<Код>`:
-там пример плохого и хорошего кода и ссылка на стандарт 1С, если правило из стандартов.
+For the rule description, see `https://1c-syntax.github.io/bsl-language-server/diagnostics/<Code>`.
+The page shows examples of incorrect and correct code and links to the relevant 1C standard
+if the rule is based on one.
 
-## Что делать с замечаниями
+## Handling findings
 
-| Уровень | В своём новом или изменённом коде |
+| Severity | Action for code you added or changed |
 | --- | --- |
-| `error` | исправить до «Готово» |
-| `warning` | исправить, если правка небольшая. Остальные показать человеку |
-| `information`, `hint` | по стилю проекта |
+| `error` | Fix before marking the work as “Done” |
+| `warning` | Fix if the change is small. Flag the rest for human review |
+| `information`, `hint` | Follow the project’s style |
 
-После исправления — запустить снова и тесты тоже: правка ради анализатора меняет код.
+After a fix, rerun both the analyzer and the tests. A change made to address a finding still changes the code.
 
-Правило не глушить: ни комментарием `// BSLLS:<Код>-off`, ни выключением в настройках —
-без согласия человека. Согласованное исключение для всего проекта — в
-`.bsl-language-server.json` проекта, с причиной в сообщении коммита.
+Get human approval before suppressing a rule with a `// BSLLS:<Code>-off` comment or disabling
+it in the settings. Record an approved project-wide exception in the project’s
+`.bsl-language-server.json` and explain the reason in the commit message.
 
-## Частые ложные и спорные срабатывания
+## Common false positives and findings that need judgment
 
-- `CommonModuleInvalidType` — набор флагов общего модуля не совпадает со стандартными
-  видами (например, серверный модуль без «Внешнее соединение»). Для модулей тестов YAxUnit
-  и сервисных модулей расширения это обычно осознанный выбор: согласовать отключение
-  правила в проекте.
-- `QueryParseError` — текст запроса собирается динамически, анализатор его не разобрал.
-- Транзакции (`BeginTransactionBeforeTryCatch`, `CommitTransactionOutsideTryCatch`,
-  `WrongUseOfRollbackTransactionMethod`, `PairingBrokenTransaction`) — обычно настоящее
-  нарушение стандарта: `НачатьТранзакцию()` перед `Попытка`, `ЗафиксироватьТранзакцию()`
-  последним в `Попытка`, `ОтменитьТранзакцию()` первым в `Исключение`.
-- `DeprecatedMethodCall` — замена может требовать более нового режима совместимости:
-  сверить с режимом совместимости расширения, прежде чем менять.
+- `CommonModuleInvalidType` means the common module’s flags do not match a standard module
+  type (for example, a server module with “External connection” disabled). For YAxUnit test
+  modules and extension service modules, this is usually deliberate. Get approval to disable
+  the rule for the project.
+- `QueryParseError` means the analyzer could not parse a dynamically constructed query.
+- Transaction findings (`BeginTransactionBeforeTryCatch`, `CommitTransactionOutsideTryCatch`,
+  `WrongUseOfRollbackTransactionMethod`, `PairingBrokenTransaction`) usually indicate a genuine
+  standards violation. Place `НачатьТранзакцию()` before `Попытка`, `ЗафиксироватьТранзакцию()`
+  as the last statement in `Попытка`, and `ОтменитьТранзакцию()` as the first statement in `Исключение`.
+- `DeprecatedMethodCall` means the replacement may require a newer compatibility mode.
+  Check the extension’s compatibility mode before changing the call.

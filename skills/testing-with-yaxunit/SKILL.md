@@ -1,49 +1,56 @@
 ---
 name: testing-with-yaxunit
 description: >-
-  Подключает YAxUnit к проекту 1С, пишет и запускает тесты в расширении тестов: конфиг
-  запуска, отчёт jUnit и код результата, цикл Red → Green. Использовать по умолчанию
-  для TDD в доработках серверного кода 1С. Применять также при «подключи
-  YAxUnit», «напиши тест», «запусти тесты», «юнит-тест», «интеграционный тест»,
-  «ИсполняемыеСценарии», «RunUnitTests», «тест упал», «прогон красный», «код 0, а тестов
-  нет», когда нужно проверить серверный код или запись в базе без ручной проверки в 1С.
-  Не для проверки формы глазами пользователя — скилл `testing-with-vanessa`.
+  Sets up YAxUnit for a 1C project and writes and runs tests in a test extension.
+  Covers run configurations, the jUnit report and exit code, and the Red → Green
+  cycle. Use YAxUnit by default for test-driven changes to server-side 1C code.
+  Use for requests such as “set up YAxUnit,” “write a test,” “run the tests,”
+  “unit test,” “integration test,” “ИсполняемыеСценарии,” “RunUnitTests,” “a test
+  failed,” “the run is red,” or “exit code 0 but no tests,” or when you need to
+  verify server-side code or a database write without checking it manually in 1C.
+  To check a form from the user's perspective, use `testing-with-vanessa`.
 ---
 
-# Тесты YAxUnit
+# YAxUnit tests
 
-Значения машины — платформа, база, пользователь, каталог логов, имена расширений — лежат
-в `AGENTS.md` проекта, раздел «Окружение 1С». Раздела нет — заполнить его вместе
-с человеком по [references/environment.md](references/environment.md) и только потом
-выполнять команды. Сами команды — там же.
+The “1C environment” section of the project's `AGENTS.md` lists the platform, infobase,
+user, log directory, and extension names for the machine. If the section is missing,
+fill it in with the user using [references/environment.md](references/environment.md)
+before running any commands. The commands are in that reference as well.
 
-## Подключение (один раз)
+## Setup (once)
 
-1. Взять официальный релиз с GitHub `bia-technologies/yaxunit`, совместимый с платформой,
-   положить `.cfe` в репозиторий вне исходников (`vendor/yaxunit/`). Версию и sha256
-   записать в `AGENTS.md`. Файл чужой: не выгружать в XML, не править, не обновлять без
-   отдельной задачи.
-2. Загрузить движок в базу и снять с него безопасный режим и защиту от опасных действий.
-   Без этого движок не прочитает конфиг и не запишет отчёт.
-3. Создать расширение тестов — отдельное от расширений продукта, исходниками рядом с ними.
-   Загрузить, снять защиту: тесты пишут и удаляют данные.
-4. Конфиги запуска: по одному на уровень и общий (раздел «Запуск»).
-5. Проверить цепочку: один тест проходит, один падает на своём утверждении — отчёт
-   и код 1. Потом проверочные тесты убрать, прогон — код 0, коммит.
+1. Download an official release compatible with the platform from the GitHub repository
+   `bia-technologies/yaxunit`. Place the `.cfe` in the repository outside the source
+   directories (`vendor/yaxunit/`). Record the version and sha256 in `AGENTS.md`.
+   Treat the file as a third-party artifact. Do not export it to XML or edit it.
+   Update it only as a separate task.
+2. Load the engine into the infobase and disable both safe mode and protection against
+   unsafe actions for the engine. Otherwise, it cannot read the run configuration or
+   write the report.
+3. Create a separate test extension and keep its source alongside the product extension
+   sources. Load it and disable protection so the tests can write and delete data.
+4. Create one run configuration per test level and one for the full suite (see “Running tests”).
+5. Verify the setup with one passing test and one that fails on its own assertion.
+   Check that the run produces a report and exit code 1. Remove the verification tests,
+   rerun, check for exit code 0, and commit.
 
-Сигнатуры методов сверять по исходникам того же тега (`exts/yaxunit/src` на GitHub), а не
-по памяти и не по сайту документации: сайт бывает новее релиза. Вспомогательное сначала
-искать там (`ЮТест`, `ЮТТесты`, `ЮТТестовыеДанные`).
+Check method signatures against the source at the same release tag (`exts/yaxunit/src` on
+GitHub). Memory is unreliable, and the documentation site may be ahead of the release.
+Look there first for helper methods (`ЮТест`, `ЮТТесты`, `ЮТТестовыеДанные`).
 
-## Модуль
+## Test module
 
-Тесты — общие модули расширения тестов: `Сервер` включён, `Глобальный` и `Вызов сервера`
-выключены. С `Глобальный` или `Вызов сервера` YAxUnit модуль тестовым не считает и молча
-пропускает. Тесты, которые читают или пишут базу, — серверные (`ДобавитьСерверныйТест`).
+Implement tests in common modules of the test extension. Enable `Сервер` and disable
+`Глобальный` and `Вызов сервера`. If either `Глобальный` or `Вызов сервера` is enabled,
+YAxUnit silently skips the module during test discovery. Register tests that read or
+write the infobase as server-side tests (`ДобавитьСерверныйТест`).
 
-Уровень — тег на модуле до первого набора: `ЮТТесты.Тег("Юнит")` — правило без базы,
-`ЮТТесты.Тег("Интеграция")` — запись и чтение базы. Имя набора — что проверяем, имя
-теста — правило: `Метод_Уточнение`, представление `Метод(). Уточнение`.
+Set the test level with a module tag before the first suite. Use `ЮТТесты.Тег("Юнит")`
+for a rule that requires no database access and `ЮТТесты.Тег("Интеграция")` for database
+writes and reads. Name the suite after what it tests and the test after the rule it
+checks. Use `Метод_Уточнение` for the method name and `Метод(). Уточнение` for the
+display name.
 
 ```bsl
 Процедура ИсполняемыеСценарии() Экспорт
@@ -56,88 +63,101 @@ description: >-
 КонецПроцедуры
 ```
 
-Тест видит только экспортные методы проверяемого модуля: тест лежит в другом расширении.
-Проверяемое правило выносить в экспортную функцию — это нормально. Менеджер основной
-конфигурации — в квадратных скобках (`Справочники["Имя"]`), чтобы проверка модулей не
-требовала заимствования.
+Because the test lives in another extension, it can access only the exported methods
+of the module under test. It is fine to extract the rule under test into an exported
+function. Use square brackets to access a manager from the base configuration
+(`Справочники["Имя"]`) so the module check does not require you to adopt the object
+into the extension.
 
-Синтаксический контроль расширения тестов в Конфигураторе пишет «Переменная не
-определена» на `ЮТТесты` и `ЮТест`: проверка не видит расширение движка. В сеансе
-Предприятия вызов проходит — эти строки не переписывать. Но настоящая ошибка компиляции
-попадает в тот же список, и тогда YAxUnit модуль пропускает (раздел «Итог»).
+When Designer checks the syntax of the test extension, it reports “Variable is not
+defined” for `ЮТТесты` and `ЮТест` because the checker cannot see the engine extension.
+The calls work in a 1C:Enterprise session, so leave those lines as they are. Actual
+compilation errors appear in the same list and cause YAxUnit to skip the module
+(see “Results”).
 
-## Данные и проверки
+## Test data and assertions
 
-Конструктор `ЮТест.Данные().КонструкторОбъекта(...)`: важные для теста поля —
-`Установить`, остальные обязательные — `ФикцияОбязательныхПолей`, необязательные пустые не
-заполнять. Справочную запись, без которой объект не записать, найти в базе, подставить
-ссылкой и не менять; ссылку задать до фикции, иначе фикция создаст новый объект.
+When using the `ЮТест.Данные().КонструкторОбъекта(...)` builder, set the fields that
+matter to the test with `Установить`. Use `ФикцияОбязательныхПолей` to populate the
+remaining required fields and leave empty optional fields alone. If saving the object
+requires an existing catalog item, find it in the infobase and pass its reference.
+Leave the item unchanged. Set the reference before calling `ФикцияОбязательныхПолей`
+or the builder will create a new object.
 
-Табличную часть заполнять одним вызовом `ТабличнаяЧасть("Имя")` и добавлять строки
-подряд: повторный вызов для той же части очищает уже подготовленные строки.
+Call `ТабличнаяЧасть("Имя")` once per tabular section, then add its rows in sequence.
+Calling it again for the same section clears the rows already prepared.
 
-На модуле или тесте с базой — `.УдалениеТестовыхДанных()`: созданное конструктором
-удаляется и после упавшего утверждения. Созданное проверяемым кодом конструктор не видит:
-запомнить и до утверждений вызвать `ЮТест.Данные().ДобавитьКУдалению(...)` — ссылку
-объекта или ключ записи регистра. `ДобавитьКУдалению` заменяет переданную переменную
-массивом: передавать копию, если переменная нужна дальше.
+Apply `.УдалениеТестовыхДанных()` to a module or test that uses the infobase. This
+deletes data created by the builder even after an assertion fails. The builder does
+not track data created by the code under test. Keep the object reference or register
+record key and pass it to `ЮТест.Данные().ДобавитьКУдалению(...)` before running any
+assertions. `ДобавитьКУдалению` replaces the variable passed to it with an array.
+Pass a copy if you need the original value later.
 
-Если проверяемый код сам открывает транзакцию — `.ВТранзакции(Ложь)`: вложенная транзакция
-YAxUnit ломает откат, удаление тогда только через `УдалениеТестовыхДанных`.
+If the code under test starts its own transaction, use `.ВТранзакции(Ложь)`. The nested
+YAxUnit transaction breaks rollback, so cleanup in this case relies entirely on
+`УдалениеТестовыхДанных`.
 
-Записи в таблице базы — `ЮТест.ОжидаетЧтоТаблицаБазы("Вид.Имя")` с предикатом
-`ЮТест.Предикат().Реквизит("Поле").Равно(...)`. Поля результата —
-`ЮТест.ОжидаетЧто(Значение).Свойство("Поле").Равно(...)`.
+To check records in a database table, use `ЮТест.ОжидаетЧтоТаблицаБазы("Вид.Имя")` with
+the predicate `ЮТест.Предикат().Реквизит("Поле").Равно(...)`. To check fields in a
+result, use `ЮТест.ОжидаетЧто(Значение).Свойство("Поле").Равно(...)`.
 
-HTTP-сервис: обработчик передаёт запрос в общий модуль, тест вызывает модуль с
-`ЮТест.Данные().HTTPСервисЗапрос()` (`.Метод`, `.ДобавитьЗаголовок`,
-`.УстановитьТелоКакСтрокуJSON`). Публикация для такого теста не нужна.
+For an HTTP service, have the handler pass the request to a common module. Call that
+module from the test with a request built using `ЮТест.Данные().HTTPСервисЗапрос()`
+(`.Метод`, `.ДобавитьЗаголовок`, `.УстановитьТелоКакСтрокуJSON`). This test does not
+require publishing the service.
 
 ## Red → Green
 
-Red — тест упал **на своём утверждении**: заглушка проверяемого кода возвращает пустой
-результат (`Новый Структура`, пустое значение, для HTTP — ответ с кодом успеха и пустым
-телом по контракту), и `ОжидаетЧто` сообщает «ожидалось X, а было Y».
+Red means the test fails **on its own assertion**. The stub for the code under test
+returns an empty result (`Новый Структура`, an empty value, or, for HTTP, a response
+with a success status code and an empty body as specified by the contract).
+`ОжидаетЧто` then reports “expected X, got Y.”
 
-Не Red, а сломанный тест — исключение «не реализовано», ошибка компиляции, падение на
-подготовке данных, неверно записанное ожидание. Такой тест чинить, а не реализовывать
-под него код.
+An “unimplemented” exception, a compilation error, a failure during test data setup,
+or an incorrectly written expectation means the test is broken. Fix the test before
+implementing the code.
 
-Green — тот же тест с тем же ожиданием. Ожидание берётся из требования; если код даёт
-другое значение, это находка, о которой сообщают человеку, а не повод поправить тест.
+Green means the same test passes with the same expectation. Derive the expectation
+from the requirement. If the code returns a different value, report the discrepancy
+to the user and keep the expectation as written.
 
-## Запуск
+## Running tests
 
-Запускай тесты YAxUnit на информационной базе проекта, указанной в разделе
-«Окружение 1С» его `AGENTS.md`.
+Run YAxUnit against the project infobase listed in the “1C environment” section
+of the project's `AGENTS.md`.
 
-Прогон ничего не загружает: после правки расширения — загрузка и снятие защиты, потом
-прогон. Перед загрузкой закрыть клиенты 1С этой базы. Команды — в
-[references/environment.md](references/environment.md).
+A test run does not load extensions. After editing an extension, close all 1C clients
+connected to the infobase, load the extension, disable protection, and then run the
+tests. For the commands, see [references/environment.md](references/environment.md).
 
-Конфиг уровня (JSON в репозитории, рядом с тестами):
+Run configuration for one test level (JSON stored alongside the tests in the repository):
 
 ```json
 {
-  "filter": { "extensions": ["<расширение тестов>"], "tags": ["Юнит"] },
+  "filter": { "extensions": ["<test extension>"], "tags": ["Юнит"] },
   "reportFormat": "jUnit",
-  "reportPath": "<логи>/yaxunit/юнит.xml",
-  "exitCode": "<логи>/yaxunit/юнит-exit.txt",
+  "reportPath": "<logs>/yaxunit/юнит.xml",
+  "exitCode": "<logs>/yaxunit/юнит-exit.txt",
   "closeAfterTests": true
 }
 ```
 
-Общий — тот же без `tags`. Без фильтра по расширению в прогон попадают тестовые модули
-других расширений. Один тест — отдельный конфиг с `"tests": ["ИмяМодуля.ИмяМетода"]`
-в `filter`; общий не править.
+For the full suite, use the same configuration with `tags` omitted. Without the
+extension filter, the run includes test modules from other extensions. To run a
+single test, create a separate configuration with `"tests": ["ИмяМодуля.ИмяМетода"]`
+in `filter`. Leave the full-suite configuration as it is.
 
-## Итог
+## Results
 
-Итог — по отчёту, а не по окну 1С и не по одному коду:
+Use the report to determine the outcome. The 1C window and the exit code alone are
+insufficient.
 
-- в файле `exitCode` 0 — тесты прошли, 1 — есть падения (текст — `failure` в jUnit);
-- модуль с ошибкой компиляции YAxUnit пропускает, и код остаётся 0: сверять число тестов
-  в отчёте с числом зарегистрированных;
-- отчёт должен быть свежим — проверить время файла, а не только содержимое.
+- In the `exitCode` file, 0 means the tests passed and 1 means there were failures.
+  The `failure` element in the jUnit report contains the failure message.
+- YAxUnit skips a module with a compilation error, and the exit code can still be 0.
+  Compare the test count in the report with the number of registered tests.
+- Verify that the report is from the current run by checking the file timestamp as
+  well as its contents.
 
-Человеку показать прогон можно в 1С: раздел «YAxUnit», «Запустить все тесты».
+To show the user a test run in 1C, open the “YAxUnit” section and select “Run all tests.”

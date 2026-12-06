@@ -1,9 +1,8 @@
-# Работа с репозиторием инструментов 1С
+# Working with the 1C Tools Repository
 
-При подключении этого набора к проекту следуй [инструкции подключения](docs/install.md),
-при обновлении - [инструкции обновления](docs/update.md).
+When adding this toolkit to a project, follow the [installation instructions](docs/install.md).
+When updating it, follow the [update instructions](docs/update.md).
 
-[AGENTSDEFAULT.md](templates/AGENTSDEFAULT.md) - референс и шаблон `AGENTS.md`
-для целевого проекта 1С. Использование и адаптация -
-[раздел инструкции подключения](docs/install.md#5-agentsmd-проекта).
-Правила внутри шаблона не являются инструкциями для работы над этим репозиторием.
+[AGENTSDEFAULT.md](templates/AGENTSDEFAULT.md) serves as both a reference and a template for the target 1C project's `AGENTS.md`.
+For guidance on using and adapting the template, see the [section on the project's `AGENTS.md`](docs/install.md#5-agentsmd-проекта).
+The rules in the template do not apply to work on this repository.
