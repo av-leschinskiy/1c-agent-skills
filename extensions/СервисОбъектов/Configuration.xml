@@ -51,9 +51,7 @@
 			</UsePurposes>
 			<ScriptVariant>Russian</ScriptVariant>
 			<Vendor/>
-			<Version>1.0</Version>
-			<Caption/>
-			<ShortCaption/>
+			<Version>2.1.0</Version>
 			<BriefInformation/>
 			<DetailedInformation/>
 			<Copyright/>
@@ -65,7 +63,13 @@
 			<CommonModule>СервисОбъектовДанные</CommonModule>
 			<CommonModule>СервисОбъектовЗначения</CommonModule>
 			<CommonModule>СервисОбъектовСервис</CommonModule>
+			<CommonModule>СервисОбъектовMCP</CommonModule>
+			<CommonModule>СервисОбъектовИнструменты</CommonModule>
+			<CommonModule>СервисОбъектовРегистры</CommonModule>
+			<CommonModule>СервисОбъектовЗапись</CommonModule>
 			<HTTPService>СервисОбъектов</HTTPService>
+			<CommonModule>СервисОбъектовНаборы</CommonModule>
+			<CommonModule>СервисОбъектовПоляРегистров</CommonModule>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>

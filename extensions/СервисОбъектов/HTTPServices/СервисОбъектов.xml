@@ -95,6 +95,262 @@
 					</Method>
 				</ChildObjects>
 			</URLTemplate>
+			<URLTemplate uuid="397d4311-6ed7-53fc-9346-77be8f2fd7e5">
+				<Properties>
+					<Name>ОбновитьОбъект</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/object/update</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="21e69325-115c-51df-8f59-3d2a040f8139">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ОбновитьОбъект</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="11bd340b-02a2-50df-867c-860a67d0eb6f">
+				<Properties>
+					<Name>ПровестиДокумент</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/document/post</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="eb694932-0555-5b7e-b94e-b1fa893586a2">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ПровестиДокумент</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="9c2b48e0-5ed2-54ab-a63a-5436d3a79e0e">
+				<Properties>
+					<Name>ОтменитьПроведение</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/document/unpost</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="db8a5b0b-cb2f-571a-bd52-628043dedf25">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ОтменитьПроведение</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="bf36a17a-8ced-551a-8163-81e5132570fd">
+				<Properties>
+					<Name>УстановитьПометку</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/object/deletion-mark</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="2ec08b3b-2a1f-51bb-b430-cfa2248faf32">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>УстановитьПометку</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="d4fd064f-e6ab-5a06-acb9-fd6530014f0a">
+				<Properties>
+					<Name>НайтиРегистры</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/registers</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="08ea224b-1926-529e-993f-55288ed65866">
+						<Properties>
+							<Name>Получить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>GET</HTTPMethod>
+							<Handler>НайтиРегистры</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="a3200e01-9330-5cba-b7fe-1521f67e5ecf">
+				<Properties>
+					<Name>ОписатьРегистр</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/register</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="4cd6a1ea-0db8-5e77-b651-358a99195ac8">
+						<Properties>
+							<Name>Получить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>GET</HTTPMethod>
+							<Handler>ОписатьРегистр</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="bed27aae-e83d-4193-867d-e785e2dfec59">
+				<Properties>
+					<Name>ПрочитатьНабор</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/register/set/read</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="77b769ff-8212-4ad2-ad64-086b79436e48">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ПрочитатьНабор</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="94832ee5-8cd5-4b9e-a2a6-3d2adfab067f">
+				<Properties>
+					<Name>ПроверитьНабор</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/register/set/preview</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="d6303ba6-a374-4302-a741-92a9f3edaeda">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ПроверитьНабор</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="df62a3c5-98fd-4a1b-bf40-2e36df01c88a">
+				<Properties>
+					<Name>ЗаписатьНабор</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/register/set/write</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="766598cb-86f4-47be-991f-b0c4d33963d7">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ЗаписатьНабор</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="10d46ee6-2ad2-5ede-8a6b-94955b6285b7">
+				<Properties>
+					<Name>ПрочитатьРегистр</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/register/read</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="0f6f2de2-727b-57d3-a0ff-2c138e48c0c9">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ПрочитатьРегистр</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="354e07b3-0e85-5097-9595-8083d819c178">
+				<Properties>
+					<Name>ЗаписатьРегистр</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/register/write</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="d8594ae5-70cf-516e-880b-de780a91f94c">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ЗаписатьРегистр</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="66192a06-40df-51c0-ab56-633118f879a4">
+				<Properties>
+					<Name>УдалитьЗаписьРегистра</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/register/delete</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="cdfe021d-3fbf-5f9c-aa1f-96111203c7c8">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>УдалитьЗаписьРегистра</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="b5cdde70-a791-5ab5-b25c-c7f87afdafc4">
+				<Properties>
+					<Name>MCP</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/mcp</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="448ccaec-64d7-5f63-acdf-277a6b358714">
+						<Properties>
+							<Name>Получить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>GET</HTTPMethod>
+							<Handler>mcpGET</Handler>
+						</Properties>
+					</Method>
+					<Method uuid="22278f01-8634-59a3-a9f0-9789cf90b234">
+						<Properties>
+							<Name>Отправить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>mcpPOST</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
 		</ChildObjects>
 	</HTTPService>
 </MetaDataObject>
