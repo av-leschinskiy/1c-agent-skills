@@ -1,5 +1,6 @@
 """Contract and documentation checks requiring only the Python standard library."""
 
+import json
 import os
 from pathlib import Path
 import re
@@ -12,6 +13,8 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "mcp/objects"))
+sys.path.insert(0, str(ROOT / "scripts"))
+import doctor
 import test_http
 
 EXT = ROOT / "extensions/СервисОбъектов"
@@ -57,7 +60,10 @@ class Repository(unittest.TestCase):
 
     def test_skills(self):
         skills = list((ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 3)
+        self.assertCountEqual((path.parent.name for path in skills), doctor.SKILLS.values())
+        install = (ROOT / "docs/install.md").read_text(encoding="utf-8")
+        for profile, skill in doctor.SKILLS.items():
+            self.assertIn(f"| `{profile}` | `{skill}` |", install)
         for path in skills:
             source = path.read_text(encoding="utf-8")
             head, frontmatter, body = source.split("---\n", 2)
@@ -65,6 +71,19 @@ class Repository(unittest.TestCase):
             self.assertEqual(frontmatter.splitlines()[0], "name: " + path.parent.name)
             self.assertRegex(frontmatter, r"\ndescription: >-\n  \S")
             self.assertTrue(body.lstrip().startswith("# "))
+
+    def test_testpilot_evals(self):
+        folder = ROOT / "skills/testing-with-testpilot/evals"
+        suite = json.loads((folder / "evals.json").read_text(encoding="utf-8"))
+        self.assertEqual(suite["skill_name"], doctor.SKILLS["testpilot"])
+        cases = suite["evals"]
+        self.assertTrue(cases)
+        self.assertEqual(len({case["id"] for case in cases}), len(cases))
+        for case in cases:
+            self.assertTrue(case["prompt"] and case["expected_output"] and case["assertions"])
+        triggers = json.loads((folder / "triggers.json").read_text(encoding="utf-8"))
+        self.assertEqual({t["should_trigger"] for t in triggers}, {True, False})
+        self.assertTrue(all(t["query"].strip() for t in triggers))
 
     def test_local_links(self):
         for src in [*ROOT.glob("*.md"), *(p for d in ("skills", "mcp", "docs", "templates")
@@ -82,15 +101,16 @@ class Repository(unittest.TestCase):
                         self.assertIn(unquote(url.fragment), anchors)
 
     def test_doctor(self):
-        doctor = [sys.executable, str(ROOT / "scripts/doctor.py")]
+        doctor_cmd = [sys.executable, str(ROOT / "scripts/doctor.py")]
         with tempfile.TemporaryDirectory() as directory:
-            cmd = doctor + ["testing", "--skills-dir", directory]
-            self.assertEqual(subprocess.run(cmd, capture_output=True).returncode, 1)
-            skill = "testing-with-yaxunit"
-            (Path(directory) / skill).symlink_to(ROOT / "skills" / skill, target_is_directory=True)
-            subprocess.run(cmd, capture_output=True, check=True)
+            for profile in ("testing", "testpilot"):
+                skill = doctor.SKILLS[profile]
+                cmd = doctor_cmd + [profile, "--skills-dir", directory]
+                self.assertEqual(subprocess.run(cmd, capture_output=True).returncode, 1)
+                (Path(directory) / skill).symlink_to(ROOT / "skills" / skill, target_is_directory=True)
+                subprocess.run(cmd, capture_output=True, check=True)
         env = dict(os.environ, ONEC_HTTP_URL="", ONEC_AUTHORIZATION="dummy-secret")
-        fail = subprocess.run(doctor + ["objects"], env=env, capture_output=True)
+        fail = subprocess.run(doctor_cmd + ["objects"], env=env, capture_output=True)
         self.assertEqual(fail.returncode, 1)
         self.assertNotIn(b"dummy-secret", fail.stderr + fail.stdout)
 

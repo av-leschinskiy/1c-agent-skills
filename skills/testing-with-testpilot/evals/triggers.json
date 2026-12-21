@@ -1,0 +1,8 @@
+[
+  {"query":"Через Testpilot проверь в 1С, что при смене вида контрагента очищается КПП. Сохранять карточку не надо.","should_trigger":true},
+  {"query":"У tc_table проверка check_rows дала row_coverage_unverified. Как через MCP сверить товар и количество в форме 1С?","should_trigger":true},
+  {"query":"Прогони tests/sale.feature через tc_run_compatible_scenario на втором клиенте. Как отличить сбой теста от execution_disabled?","should_trigger":true},
+  {"query":"Запусти пакет Vanessa Automation в CI, разбери JUnit и приложи результаты Allure.","should_trigger":false},
+  {"query":"Нужен серверный тест YAxUnit на проведение документа в транзакции без клиента 1С.","should_trigger":false},
+  {"query":"Прочитай строки документа через HTTP MCP onec-objects, форму открывать не нужно.","should_trigger":false}
+]

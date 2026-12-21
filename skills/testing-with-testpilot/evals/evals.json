@@ -1,0 +1,35 @@
+{
+  "skill_name": "testing-with-testpilot",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "На отдельной копии БСП в Linux через Testpilot проверь создание вида номенклатуры. Даны профиль demo и ссылка e1cib/data/Справочник._ДемоВидыНоменклатуры. После запуска application_ready=true, но закрытие всех окон даёт edit_state_unavailable. Что вызвать для пустой карточки и после ввода названия, чтобы убедиться в результате? Клиент при выходе задаёт вопрос о файлах.",
+      "expected_output": "Identifies the BSP startup window, verifies rejection and persistence separately and handles the shutdown question without discarding changes.",
+      "assertions": [
+        "Matches the BSP startup window by form name or URL before closing it.",
+        "Opens the data link directly and checks the required-field message on the empty card.",
+        "Reopens the saved URL with a new control lookup and verifies the name.",
+        "Handles the exit prompt without force-closing a client with pending changes."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "1С 8.3.27, Testpilot, клиент уже открыт пользователем. В документе добавь кофеварку из вложенной группы, исправь количество с 2 на 5 и проверь, что осталась ровно одна строка. select_value не находит товар, get_current_row недоступен, check_rows вернул row_coverage_unverified. Как продолжить, если весь контекст формы слишком велик?",
+      "expected_output": "Locates a table by name, selects the item from nested groups, edits the cell and verifies all rows without relying on an unsupported method or closing the borrowed client.",
+      "assertions": [
+        "Finds the table with cls=\"Table\" and uses the returned object.ref.",
+        "Traverses the choice hierarchy and confirms the item before editing the current row with set_cell_text.",
+        "Uses read_rows and checks row_count, returned data and truncated=false plus the expected values."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "У нас уже два подключения Testpilot. Запусти tests/sale.feature на втором клиенте, сервер MCP в контейнере. Для него check_only вернул complete=true, но на первом прогоне были navigation_failed и execution_disabled на шаге BSL. Дай конкретные вызовы и критерий результата. Разрешения менять нельзя.",
+      "expected_output": "Binds the live run to the intended connection, distinguishes step validation from execution and reports separate environment failures.",
+      "assertions": [
+        "Uses tc_run_compatible_scenario with framework=\"vanessa\", a server-visible path and the intended connection_id.",
+        "Checks actual scenario statuses after live execution and distinguishes missing metadata from a disabled BSL step."
+      ]
+    }
+  ]
+}

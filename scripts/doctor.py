@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {"development": "checking-bsl-code", "testing": "testing-with-yaxunit",
-          "ui-testing": "testing-with-vanessa"}
+          "ui-testing": "testing-with-vanessa", "testpilot": "testing-with-testpilot"}
 EXT = ROOT / "extensions/СервисОбъектов"
 
 

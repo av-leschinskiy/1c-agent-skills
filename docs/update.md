@@ -18,7 +18,7 @@
    путь подмодуля в имени ключа (`submodule.<путь>.url`).
 2. **Клон для всех проектов:** `~/.agents/vendor/1c-agent-skills`.
 3. **По ссылкам скиллов:** `readlink` у каталогов `testing-with-yaxunit`,
-   `testing-with-vanessa`, `checking-bsl-code` в каталогах скиллов харнесса
+   `testing-with-vanessa`, `testing-with-testpilot`, `checking-bsl-code` в каталогах скиллов харнесса
    (таблица в [install.md](install.md#2-скиллы)) — ссылка ведёт в клон.
 
 Ничего не нашлось — подключения нет: [install.md](install.md).
@@ -86,6 +86,7 @@ git -C <клон> log --oneline $OLD..HEAD
 | `docs/install.md` | перечитать его: в подключении мог появиться новый шаг — выполнить его для уже подключённого |
 | `skills/<имя>/…` | ничего — ссылки смотрят в клон |
 | новый каталог `skills/<имя>` | для выбранного профиля создать ссылку, как в [install.md](install.md#2-скиллы) |
+| `skills/testing-with-testpilot/` | Для профиля `testpilot` проверить [подключение MCP](install.md#testpilot-mcp). Обновление клона сохраняет версию отдельно установленного сервера |
 | удалён каталог `skills/<имя>` | удалить ссылку на него: она теперь битая (`find <каталог скиллов> -xtype l`); чужие битые ссылки не трогать |
 | `mcp/objects/` | проверить подключение и разрешения по [описанию HTTP-сервера](../mcp/objects/README.md) |
 | `extensions/СервисОбъектов/` | загрузить и применить расширение в целевой базе по [шагу 3 установки](install.md#3-mcp-сервер-onec-objects), проверить REST и MCP |
