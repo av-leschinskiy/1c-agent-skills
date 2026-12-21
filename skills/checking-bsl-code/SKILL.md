@@ -23,14 +23,16 @@ node <path to this skill>/scripts/bsl-check.mjs --src <extension directory> --ch
   containing `Configuration.xml`). You can specify multiple roots.
 - Use `--changed main` to check a change against the specified Git revision. The analyzer
   reads whole new and modified modules under `--src` for context, including untracked
-  modules. The console and JSON report show findings that start on added or replaced
-  lines. New modules are checked in full. If there are no such lines, the script skips
-  the analyzer. Omit `--changed` to check the whole directory.
+  modules and edits that only delete lines. The console and JSON reports include ParseError and
+  QueryParseError anywhere in each touched module. Other findings in an existing
+  module must start on an added or replaced line. New modules are checked in full. Omit `--changed` to check the whole directory.
 - `--fail-on` sets the minimum severity that triggers exit code 1. The default is `error`.
 - The analyzer uses `.bsl-language-server.json` in the project root if the file exists.
   Otherwise, it uses the skill’s [bsl-language-server.json](bsl-language-server.json),
   which applies the default rules and skips vendor-maintained code that cannot be modified.
-- Reports go to `logs/bsl/` under the current directory (`--out`). Keep this directory out of Git.
+- Reports go to `logs/bsl/` under the current directory (`--out`). Each source root gets
+  its own subdirectory with bsl-json.json. Two roots named src use src/ and src-2/ in argument order.
+  Keep the reports out of Git.
 
 On the first run, the script downloads the pinned BSL LS version to the user’s cache and verifies
 its SHA-256 checksum. It downloads the JAR if Java 21+ is available, or a build with bundled Java

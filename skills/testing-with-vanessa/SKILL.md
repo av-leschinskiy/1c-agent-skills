@@ -46,6 +46,10 @@ be invoked, and whether the check has run.
 
 ## Workflow
 
+For a ready feature file, go directly to step 7 using the project's batch command.
+Steps 1–6 apply when exploring a live form or writing a scenario. Use the manager
+infobase listed in the project. If none is configured, get its address before running.
+
 1. If the session has no `vanessa` tools, tell the user and stop. Do not contact the
    server directly over HTTP.
 2. Call `manage_test_client` with the `connect` action and the profile from “1C environment”.

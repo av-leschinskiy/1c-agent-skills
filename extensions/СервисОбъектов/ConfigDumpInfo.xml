@@ -2,26 +2,26 @@
 <ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.17">
 	<ConfigVersions>
 		<Metadata name="CommonModule.СервисОбъектовMCP" id="d17c5e3f-e2d4-5e12-ab4c-dfb53a135d18" configVersion="55daad5b5cfd630a31f5ad9812a4f944a219b370"/>
-		<Metadata name="CommonModule.СервисОбъектовMCP.Module" id="d17c5e3f-e2d4-5e12-ab4c-dfb53a135d18.0" configVersion="8847098027f7c6b30d8279d69c887f8b28562b10"/>
+		<Metadata name="CommonModule.СервисОбъектовMCP.Module" id="d17c5e3f-e2d4-5e12-ab4c-dfb53a135d18.0" configVersion="2b93f31528c2ef12036784b00b3a94ec1ae9b7d7"/>
 		<Metadata name="CommonModule.СервисОбъектовДанные" id="8db23f27-bbdf-4346-87b5-48ca82197b52" configVersion="5ad375742cd9b6740ec0f7b05203737f2addcec2"/>
-		<Metadata name="CommonModule.СервисОбъектовДанные.Module" id="8db23f27-bbdf-4346-87b5-48ca82197b52.0" configVersion="f4e3be3455c424e9784841b26f87dc52ff50203a"/>
+		<Metadata name="CommonModule.СервисОбъектовДанные.Module" id="8db23f27-bbdf-4346-87b5-48ca82197b52.0" configVersion="7e3494c90d0c6da3d80403b8360c37b4089fff57"/>
 		<Metadata name="CommonModule.СервисОбъектовЗапись" id="3790d39c-a76e-5d6f-8156-433e7d3b48dd" configVersion="f0d9408f47be8efe5d0c48b5fca2101a62141652"/>
-		<Metadata name="CommonModule.СервисОбъектовЗапись.Module" id="3790d39c-a76e-5d6f-8156-433e7d3b48dd.0" configVersion="948480aad812d16106eaf6f8140463141e5dc778"/>
+		<Metadata name="CommonModule.СервисОбъектовЗапись.Module" id="3790d39c-a76e-5d6f-8156-433e7d3b48dd.0" configVersion="0309b35cd537eb12f5c62ec8868ee4029c8d152b"/>
 		<Metadata name="CommonModule.СервисОбъектовЗначения" id="d959b1bd-305f-4ebb-9c2a-6adbf7f0a885" configVersion="5e647ad20fcb742b1a7639e7a491310601c20b1e"/>
-		<Metadata name="CommonModule.СервисОбъектовЗначения.Module" id="d959b1bd-305f-4ebb-9c2a-6adbf7f0a885.0" configVersion="de683331637937dd269e6badad2bddd735d10f1f"/>
+		<Metadata name="CommonModule.СервисОбъектовЗначения.Module" id="d959b1bd-305f-4ebb-9c2a-6adbf7f0a885.0" configVersion="1835233dfa71edff18900dc50c88b303cb941898"/>
 		<Metadata name="CommonModule.СервисОбъектовИнструменты" id="f85fd21c-2425-5479-bbe6-feef73212ba6" configVersion="ebe357b80c249406d102307aba25967aab54625c"/>
-		<Metadata name="CommonModule.СервисОбъектовИнструменты.Module" id="f85fd21c-2425-5479-bbe6-feef73212ba6.0" configVersion="2bcb194ec4f8f6992fa28b91d489307f93e4d3f1"/>
+		<Metadata name="CommonModule.СервисОбъектовИнструменты.Module" id="f85fd21c-2425-5479-bbe6-feef73212ba6.0" configVersion="adffe45bdb83fe654be67f01ea2e11a7d0a0fe5e"/>
 		<Metadata name="CommonModule.СервисОбъектовМетаданные" id="29ec2f0d-c759-4015-8ab7-9c68530ceb60" configVersion="18629690bfe9ef3c0444a5214cce6841b165df20"/>
-		<Metadata name="CommonModule.СервисОбъектовМетаданные.Module" id="29ec2f0d-c759-4015-8ab7-9c68530ceb60.0" configVersion="c82acbc38bf0dbcdcc223a9323b68e5b2bc43260"/>
+		<Metadata name="CommonModule.СервисОбъектовМетаданные.Module" id="29ec2f0d-c759-4015-8ab7-9c68530ceb60.0" configVersion="028b765b92730919c4c476af1a5f899c9253fdb0"/>
 		<Metadata name="CommonModule.СервисОбъектовНаборы" id="d1cfea3a-c1e5-4b89-b749-dbe986fbe789" configVersion="f5bd32c8aee0bcaaba6ae11e59da99f6b00d4409"/>
-		<Metadata name="CommonModule.СервисОбъектовНаборы.Module" id="d1cfea3a-c1e5-4b89-b749-dbe986fbe789.0" configVersion="97ef44a1391d4c35e8db5f9a015b14ff172935df"/>
+		<Metadata name="CommonModule.СервисОбъектовНаборы.Module" id="d1cfea3a-c1e5-4b89-b749-dbe986fbe789.0" configVersion="100619809cd65c2ff2f740da758957de56facba7"/>
 		<Metadata name="CommonModule.СервисОбъектовПоляРегистров" id="79855f44-a1ce-46b2-90c0-b2227cd8bddb" configVersion="b4a1d9b96a18a2380afb47aa6b3bd28381a17127"/>
-		<Metadata name="CommonModule.СервисОбъектовПоляРегистров.Module" id="79855f44-a1ce-46b2-90c0-b2227cd8bddb.0" configVersion="c2218532e6a3861efa4a18d20089d11d701e335a"/>
+		<Metadata name="CommonModule.СервисОбъектовПоляРегистров.Module" id="79855f44-a1ce-46b2-90c0-b2227cd8bddb.0" configVersion="3ea84485c0483805e51477f835acfb9d988ed5a5"/>
 		<Metadata name="CommonModule.СервисОбъектовРегистры" id="9d4d2167-85be-5775-8c70-0c3c0f8a5190" configVersion="c4ae3ecdb8d9eed5bf7b99c993ab85658849aceb"/>
-		<Metadata name="CommonModule.СервисОбъектовРегистры.Module" id="9d4d2167-85be-5775-8c70-0c3c0f8a5190.0" configVersion="9aa19385555b3b2be990f52b5253989616b0667c"/>
+		<Metadata name="CommonModule.СервисОбъектовРегистры.Module" id="9d4d2167-85be-5775-8c70-0c3c0f8a5190.0" configVersion="6728b038896feebb22a2623ffd3af41da013a3f7"/>
 		<Metadata name="CommonModule.СервисОбъектовСервис" id="39dc006e-facb-4691-bcd2-a46cd4eb3739" configVersion="e1dbf94fff5ea3bbb5c9379ecc6c0bdf8b7dd199"/>
-		<Metadata name="CommonModule.СервисОбъектовСервис.Module" id="39dc006e-facb-4691-bcd2-a46cd4eb3739.0" configVersion="1032ea2ce3882a68d8be0dc3d0a70b5de00a5db9"/>
-		<Metadata name="Configuration.СервисОбъектов" id="b6e6d91a-c364-41bc-b1a4-734a204fe3af" configVersion="0e2a33791145f8db9833e8c47c6c240ed414ea49"/>
+		<Metadata name="CommonModule.СервисОбъектовСервис.Module" id="39dc006e-facb-4691-bcd2-a46cd4eb3739.0" configVersion="ca335a9c04d2002e09ddb25acd3bd2f1a6e18434"/>
+		<Metadata name="Configuration.СервисОбъектов" id="b6e6d91a-c364-41bc-b1a4-734a204fe3af" configVersion="766bf09e37ca1c0ca9516ba654e233743b49d71b"/>
 		<Metadata name="HTTPService.СервисОбъектов" id="de8e5091-82c8-49fa-a52b-9529994566b4" configVersion="72dd5690a4f48db680aed1abfc2a7a00c2ef0e03">
 			<Metadata name="HTTPService.СервисОбъектов.URLTemplate.НайтиРегистры.Method.Получить" id="08ea224b-1926-529e-993f-55288ed65866"/>
 			<Metadata name="HTTPService.СервисОбъектов.URLTemplate.Типы" id="0e2af0f1-28e8-43b0-9712-9b751d1654fc"/>
@@ -60,6 +60,8 @@
 			<Metadata name="HTTPService.СервисОбъектов.URLTemplate.ПровестиДокумент.Method.Отправить" id="eb694932-0555-5b7e-b94e-b1fa893586a2"/>
 			<Metadata name="HTTPService.СервисОбъектов.URLTemplate.Поиск" id="f5784f9a-f001-45af-b0bf-eb13bdd0bd36"/>
 		</Metadata>
-		<Metadata name="HTTPService.СервисОбъектов.Module" id="de8e5091-82c8-49fa-a52b-9529994566b4.0" configVersion="df832b5b54063a2514c28183700c01040d82147e"/>
+		<Metadata name="HTTPService.СервисОбъектов.Module" id="de8e5091-82c8-49fa-a52b-9529994566b4.0" configVersion="446aa6af85bfe783e25108398de735089f2dfec4"/>
+		<Metadata name="Role.СервисОбъектовИспользование" id="752677d4-cdd4-404c-b3d8-6f389ce814bb" configVersion="0e2a3d6ac67c5484484168eaca6f42036340e5cc"/>
+		<Metadata name="Role.СервисОбъектовИспользование.Rights" id="752677d4-cdd4-404c-b3d8-6f389ce814bb.0" configVersion="9e393589243922d378e4388adeb7b29f1c99be36"/>
 	</ConfigVersions>
 </ConfigDumpInfo>

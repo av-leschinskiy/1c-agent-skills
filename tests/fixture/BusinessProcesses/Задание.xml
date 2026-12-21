@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<BusinessProcess uuid="f7652530-c669-4fcc-a924-545f7686831b">
+		<InternalInfo>
+			<xr:GeneratedType name="BusinessProcessObject.Задание" category="Object">
+				<xr:TypeId>ef2a18c2-afcd-42fe-85f5-79a1180f9fe7</xr:TypeId>
+				<xr:ValueId>74fd6177-e353-4aae-be87-f349e2b768ea</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessRef.Задание" category="Ref">
+				<xr:TypeId>22b1c8d1-6a82-4d07-a025-b81b697d1340</xr:TypeId>
+				<xr:ValueId>90704bf6-7d84-4d39-ae99-09b9270a557b</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessSelection.Задание" category="Selection">
+				<xr:TypeId>15b5f189-ef57-4674-858b-6daa40f6afb4</xr:TypeId>
+				<xr:ValueId>76ae3104-4418-4b3f-93ed-b86dc4883a31</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessList.Задание" category="List">
+				<xr:TypeId>bdec71de-d435-48d7-ae43-2a9f4763d608</xr:TypeId>
+				<xr:ValueId>013694c8-a26c-491a-b46a-cc3dc5da9db2</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessManager.Задание" category="Manager">
+				<xr:TypeId>161a629a-510b-49ab-b253-8e56e62e056f</xr:TypeId>
+				<xr:ValueId>02f1ed27-0b39-4213-b016-ee41aac0645e</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessRoutePointRef.Задание" category="RoutePointRef">
+				<xr:TypeId>67dbabd8-46a1-4f88-87a0-fb86fadad35b</xr:TypeId>
+				<xr:ValueId>5e777a39-2203-46d0-bdfd-fe32abf2c787</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Задание</Name>
+			<Task>Task.Поручение</Task>
+			<NumberLength>12</NumberLength>
+			<NumberType>String</NumberType>
+			<Autonumbering>true</Autonumbering>
+			<CheckUnique>true</CheckUnique>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects/>
+	</BusinessProcess>
+</MetaDataObject>

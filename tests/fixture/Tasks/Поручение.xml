@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Task uuid="615d8139-21dd-4a6f-bbc7-2c3206560e86">
+		<InternalInfo>
+			<xr:GeneratedType name="TaskObject.Поручение" category="Object">
+				<xr:TypeId>80b2e784-15b5-4110-a5dc-5b8b63e99393</xr:TypeId>
+				<xr:ValueId>cb99ce78-07c8-48da-8e64-4a6d31186d9f</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="TaskRef.Поручение" category="Ref">
+				<xr:TypeId>98eb5472-c236-44ed-8fff-4eae3d6f94a4</xr:TypeId>
+				<xr:ValueId>14238466-3da7-4757-a304-3833bc506c21</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="TaskSelection.Поручение" category="Selection">
+				<xr:TypeId>12ce978f-7e57-4d0a-b74e-cdbfbebe07f2</xr:TypeId>
+				<xr:ValueId>90b9776a-5127-48a8-a09c-319058f0c07e</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="TaskList.Поручение" category="List">
+				<xr:TypeId>961935c4-bc0d-4167-bc84-fd8e52e397f2</xr:TypeId>
+				<xr:ValueId>82bdbfa9-f066-4a23-82e1-d7719d5b1f0b</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="TaskManager.Поручение" category="Manager">
+				<xr:TypeId>debedf83-3b82-4ba6-89cf-66e07999fa36</xr:TypeId>
+				<xr:ValueId>8661b12d-5471-452a-a1d8-52c7f5c00645</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Поручение</Name>
+			<DescriptionLength>60</DescriptionLength>
+			<NumberLength>12</NumberLength>
+			<NumberType>String</NumberType>
+			<Autonumbering>true</Autonumbering>
+			<CheckUnique>true</CheckUnique>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects/>
+	</Task>
+</MetaDataObject>

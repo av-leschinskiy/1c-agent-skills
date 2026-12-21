@@ -33,7 +33,8 @@ before running any commands. The commands are in that reference as well.
 4. Create one run configuration per test level and one for the full suite (see “Running tests”).
 5. Verify the setup with one passing test and one that fails on its own assertion.
    Check that the run produces a report and exit code 1. Remove the verification tests,
-   rerun, check for exit code 0, and commit.
+   reload the extension, rerun, and verify the exit code and report as described in Results.
+   Follow the project's rules for commits. Setup alone does not request a commit.
 
 Check method signatures against the source at the same release tag (`exts/yaxunit/src` on
 GitHub). Memory is unreliable, and the documentation site may be ahead of the release.
@@ -127,9 +128,10 @@ to the user and keep the expectation as written.
 Run YAxUnit against the project infobase listed in the “1C environment” section
 of the project's `AGENTS.md`.
 
-A test run does not load extensions. After editing an extension, close all 1C clients
-connected to the infobase, load the extension, disable protection, and then run the
-tests. For the commands, see [references/environment.md](references/environment.md).
+A test run does not load extensions. After editing an extension, close your own
+test clients and load the extension. If another session blocks the update, ask its
+owner to close it. Apply the engine and test extension settings from Setup only to
+those extensions. Then run the tests. For the commands, see [references/environment.md](references/environment.md).
 
 Run configuration for one test level (JSON stored alongside the tests in the repository):
 

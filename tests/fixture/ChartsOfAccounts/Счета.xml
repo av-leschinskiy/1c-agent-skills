@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<ChartOfAccounts uuid="a06e39b9-d945-42f7-9cbf-547859c5f339">
+		<InternalInfo>
+			<xr:GeneratedType name="ChartOfAccountsObject.Счета" category="Object">
+				<xr:TypeId>c4de5b01-9e1a-4583-8cef-2d1fd23b3a01</xr:TypeId>
+				<xr:ValueId>93ac3764-3d44-43ce-8880-9237b8217c30</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfAccountsRef.Счета" category="Ref">
+				<xr:TypeId>32860247-cb69-4096-9c92-823f06cad7e5</xr:TypeId>
+				<xr:ValueId>37f0c801-bc6f-465f-8285-28de269b45b6</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfAccountsSelection.Счета" category="Selection">
+				<xr:TypeId>901db678-b12a-4c6a-9194-0c94768d00f1</xr:TypeId>
+				<xr:ValueId>d8243a3b-b6f0-404c-90ec-4b3cc177d27e</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfAccountsList.Счета" category="List">
+				<xr:TypeId>abf975e2-1864-4573-907c-7265b866fac1</xr:TypeId>
+				<xr:ValueId>a42fcbca-7d9c-4e74-9362-9ad4948125fa</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfAccountsManager.Счета" category="Manager">
+				<xr:TypeId>18242b55-8b60-4780-b7b3-96fe1866dc6b</xr:TypeId>
+				<xr:ValueId>54544a15-900a-40d3-bec5-5b16f7f23950</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfAccountsExtDimensionTypes.Счета" category="ExtDimensionTypes">
+				<xr:TypeId>4e3c0246-c8b6-407a-8a1b-37e5f5c066f4</xr:TypeId>
+				<xr:ValueId>a0887402-1031-467c-a98b-afad30d711c5</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfAccountsExtDimensionTypesRow.Счета" category="ExtDimensionTypesRow">
+				<xr:TypeId>b663ddea-b1ea-4ea5-80b9-b00aeaf78371</xr:TypeId>
+				<xr:ValueId>c3b74044-09af-48eb-8359-a19af0b17304</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Счета</Name>
+			<ExtDimensionTypes>ChartOfCharacteristicTypes.ВидыСубконто</ExtDimensionTypes>
+			<MaxExtDimensionCount>3</MaxExtDimensionCount>
+			<CodeMask>@@.@@</CodeMask>
+			<CodeLength>5</CodeLength>
+			<DescriptionLength>60</DescriptionLength>
+			<AutoOrderByCode>true</AutoOrderByCode>
+			<OrderLength>5</OrderLength>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<AccountingFlag uuid="8f0168a7-5a94-407b-b6dc-018cbbccf86b">
+				<Properties>
+					<Name>Количественный</Name>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Properties>
+			</AccountingFlag>
+			<ExtDimensionAccountingFlag uuid="bb2916f8-2345-400f-960c-8b5361926b09">
+				<Properties>
+					<Name>Суммовой</Name>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Properties>
+			</ExtDimensionAccountingFlag>
+		</ChildObjects>
+	</ChartOfAccounts>
+</MetaDataObject>

@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<InformationRegister uuid="b325d245-5f51-489e-9291-f92b962d4964">
+		<InternalInfo>
+			<xr:GeneratedType name="InformationRegisterRecord.Графики" category="Record">
+				<xr:TypeId>ece8204a-2165-4ca9-8912-c3f98be3a7b7</xr:TypeId>
+				<xr:ValueId>e039942c-6337-431f-ad6c-6211c9ef2e90</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterManager.Графики" category="Manager">
+				<xr:TypeId>4a43e858-1452-4333-a4a6-2e88990b950f</xr:TypeId>
+				<xr:ValueId>7a9e63d6-3b6b-4aec-947e-5945290f738d</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterSelection.Графики" category="Selection">
+				<xr:TypeId>4a1dc673-c060-43c8-a875-e2cb43f7903c</xr:TypeId>
+				<xr:ValueId>3f6b4ac7-7409-4a3e-9092-d8fad28970de</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterList.Графики" category="List">
+				<xr:TypeId>621b0b52-d7b6-49be-b5e6-eae9d12819f7</xr:TypeId>
+				<xr:ValueId>2a4cd236-d88f-4668-b526-c2367ebe1ad8</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordSet.Графики" category="RecordSet">
+				<xr:TypeId>baafa970-e54e-4e62-9d58-6edb44136b6a</xr:TypeId>
+				<xr:ValueId>09fb8ad2-422d-4d6e-9b26-2579f090d029</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordKey.Графики" category="RecordKey">
+				<xr:TypeId>2aae75ab-22b0-4ec5-b11f-f357e0730388</xr:TypeId>
+				<xr:ValueId>10bae816-aa07-460a-8a12-7045047672ed</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordManager.Графики" category="RecordManager">
+				<xr:TypeId>55969d99-36a9-4ca4-b668-d0a121dc2b3f</xr:TypeId>
+				<xr:ValueId>84ce58ed-1b1e-4a9a-9b48-c4f1b2a5e071</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Графики</Name>
+			<InformationRegisterPeriodicity>Nonperiodical</InformationRegisterPeriodicity>
+			<WriteMode>Independent</WriteMode>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Resource uuid="a30a7dd1-9493-4638-8333-6763beeb2d49">
+				<Properties>
+					<Name>Значение</Name>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Properties>
+			</Resource>
+			<Dimension uuid="cdc04b9d-8c1d-4a1b-8ff1-0f406ebd73eb">
+				<Properties>
+					<Name>Дата</Name>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+					<MainFilter>true</MainFilter>
+				</Properties>
+			</Dimension>
+		</ChildObjects>
+	</InformationRegister>
+</MetaDataObject>

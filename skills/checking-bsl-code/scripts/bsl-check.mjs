@@ -33,7 +33,7 @@ const HELP = `Использование:
                         каталога, иначе настройки скилла
   --out <каталог>       куда писать отчёты; по умолчанию logs/bsl
   --changed <ревизия>   анализировать изменённые и новые модули относительно ревизии git,
-                        например main или HEAD; в отчёте только замечания на изменённых строках
+                        например main или HEAD; ошибки разбора всего модуля и замечания на изменённых строках
   --fail-on <уровень>   error (по умолчанию), warning, information или hint: с какого уровня
                         замечания дают код 1
   --bsl-ls <путь>       свой BSL LS: .jar (нужна Java 21+) или исполняемый файл;
@@ -110,7 +110,8 @@ function changedLines(rev, sources) {
       const count = Number(match[2] ?? 1);
       if (count > 0) ranges.push([start, start + count]);
     }
-    if (ranges.length > 0) changes.set(path, ranges);
+    // A deletion can cause a parse error on a surviving line. Ignore pure renames.
+    if (patch.includes('@@ -')) changes.set(path, ranges);
   }
 
   for (const name of git(['ls-files', '-z', '--others', '--exclude-standard'], root).split('\0')) {
@@ -192,21 +193,25 @@ function analyze(server, src, config, changes) {
 const args = parseArgs(process.argv.slice(2));
 const config = args.config ?? (existsSync('.bsl-language-server.json') ? '.bsl-language-server.json' : DEFAULT_CONFIG);
 if (!existsSync(config)) fail(`нет файла настроек ${config}`);
-const sources = args.src.map((src) => resolve(src));
+const sources = [...new Set(args.src.map((src) => resolve(src)))];
 const changed = args.changed ? changedLines(args.changed, sources) : undefined;
 const failRank = LEVELS.indexOf(args.failOn);
 
 const issues = [];
 let server;
 let files = 0;
+const outputs = new Set();
 for (const srcDir of sources) {
   if (!existsSync(srcDir) || !statSync(srcDir).isDirectory()) fail(`нет каталога ${srcDir}`);
-  const out = resolve(args.out, basename(srcDir));
+  const name = basename(srcDir) || 'root';
+  let out = resolve(args.out, name);
+  for (let n = 2; outputs.has(out.toLowerCase()); n++) out = resolve(args.out, name + '-' + n);
+  outputs.add(out.toLowerCase());
   const reportFile = join(out, 'bsl-json.json');
   rmSync(reportFile, { force: true });
   const changes = changed && new Map([...changed].filter(([path]) => isInside(srcDir, path)));
   if (changes?.size === 0) {
-    process.stderr.write(`${srcDir}: нет новых или изменённых строк BSL/OS\n`);
+    process.stderr.write(`${srcDir}: нет новых или изменённых модулей BSL/OS\n`);
     continue;
   }
   server ??= await resolveServer(VERSION, HASHES, args.bslLs || process.env.BSL_LANGUAGE_SERVER)
@@ -223,6 +228,7 @@ for (const srcDir of sources) {
     }
     if (ranges) {
       info.diagnostics = (info.diagnostics ?? []).filter((diagnostic) => {
+        if (diagnostic.code === 'ParseError' || diagnostic.code === 'QueryParseError') return true;
         const line = diagnostic.range.start.line + 1;
         return ranges.some(([start, end]) => line >= start && line < end);
       });

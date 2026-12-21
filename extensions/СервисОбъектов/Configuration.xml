@@ -51,7 +51,7 @@
 			</UsePurposes>
 			<ScriptVariant>Russian</ScriptVariant>
 			<Vendor/>
-			<Version>2.1.0</Version>
+			<Version>2.2.0</Version>
 			<BriefInformation/>
 			<DetailedInformation/>
 			<Copyright/>
@@ -59,6 +59,7 @@
 			<ConfigurationInformationAddress/>
 		</Properties>
 		<ChildObjects>
+			<Role>СервисОбъектовИспользование</Role>
 			<CommonModule>СервисОбъектовМетаданные</CommonModule>
 			<CommonModule>СервисОбъектовДанные</CommonModule>
 			<CommonModule>СервисОбъектовЗначения</CommonModule>

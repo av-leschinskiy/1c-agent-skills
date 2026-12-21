@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<CalculationRegister uuid="cd87fded-a007-480d-8065-08d2538a9eba">
+		<InternalInfo>
+			<xr:GeneratedType name="CalculationRegisterRecord.Расчеты" category="Record">
+				<xr:TypeId>455ea592-c4f1-485e-919d-5e4d3677245a</xr:TypeId>
+				<xr:ValueId>a6ee6af9-7733-4a3d-8b45-30a76d7adcb7</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CalculationRegisterManager.Расчеты" category="Manager">
+				<xr:TypeId>d16518f2-8dbd-456f-b694-51143b7ac363</xr:TypeId>
+				<xr:ValueId>abb20640-730c-43ea-955e-d6ace080ff2c</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CalculationRegisterSelection.Расчеты" category="Selection">
+				<xr:TypeId>afadad3d-c9de-4d84-9c59-20c34c804432</xr:TypeId>
+				<xr:ValueId>c59f5b0f-96e0-4082-b014-555236da3acc</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CalculationRegisterList.Расчеты" category="List">
+				<xr:TypeId>e5cbc9da-a64a-4839-96a0-141135472063</xr:TypeId>
+				<xr:ValueId>735bfc97-ea3b-49f6-9637-874f9dc7f0f9</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CalculationRegisterRecordSet.Расчеты" category="RecordSet">
+				<xr:TypeId>664cbb13-779e-467c-866f-c853cbcbf7c6</xr:TypeId>
+				<xr:ValueId>4104c3b8-60a0-4348-85c4-ca76f28398c8</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CalculationRegisterRecordKey.Расчеты" category="RecordKey">
+				<xr:TypeId>757c9eb3-2440-4e5d-8d08-6895b3ae177f</xr:TypeId>
+				<xr:ValueId>746b28e4-6a9c-4b0c-ac92-db265257b508</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="RecalculationsManager.Расчеты" category="Recalcs">
+				<xr:TypeId>865bf01f-c350-4437-ad1c-e3609c18bc03</xr:TypeId>
+				<xr:ValueId>20c7cded-77eb-40be-b7b8-c9fd86de3b7c</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Расчеты</Name>
+			<Periodicity>Month</Periodicity>
+			<ActionPeriod>true</ActionPeriod>
+			<BasePeriod>true</BasePeriod>
+			<Schedule>InformationRegister.Графики</Schedule>
+			<ScheduleValue>InformationRegister.Графики.Resource.Значение</ScheduleValue>
+			<ScheduleDate>InformationRegister.Графики.Dimension.Дата</ScheduleDate>
+			<ChartOfCalculationTypes>ChartOfCalculationTypes.Начисления</ChartOfCalculationTypes>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Resource uuid="298887d3-e543-4f6b-88f9-f3b6bf274028">
+				<Properties>
+					<Name>Результат</Name>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Properties>
+			</Resource>
+			<Dimension uuid="470f67cb-049e-4e3a-b55e-e2e18332edbd">
+				<Properties>
+					<Name>ФизическоеЛицо</Name>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Товары</v8:Type>
+					</Type>
+					<BaseDimension>true</BaseDimension>
+				</Properties>
+			</Dimension>
+			<Dimension uuid="95a89a8f-97a2-4cf8-9c36-e1ff0c633e0a">
+				<Properties>
+					<Name>Организация</Name>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Товары</v8:Type>
+					</Type>
+				</Properties>
+			</Dimension>
+		</ChildObjects>
+	</CalculationRegister>
+</MetaDataObject>

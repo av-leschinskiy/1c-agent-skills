@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AccountingRegister uuid="ea3a889a-4133-4c4b-b9f0-fca528ad7d8b">
+		<InternalInfo>
+			<xr:GeneratedType name="AccountingRegisterRecord.Операции" category="Record">
+				<xr:TypeId>8b93c156-dff1-47c4-96cc-e4ec08e38726</xr:TypeId>
+				<xr:ValueId>b7bc1a3c-62d7-484f-9eda-755e05385c59</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="AccountingRegisterManager.Операции" category="Manager">
+				<xr:TypeId>f8fe9926-3489-45e9-ad5e-d9a686fb6132</xr:TypeId>
+				<xr:ValueId>7bbdee28-ac5b-4ef8-9e8d-5611ee6fb9eb</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="AccountingRegisterSelection.Операции" category="Selection">
+				<xr:TypeId>f72bd73d-0d7f-43dc-bba9-85f6094669c5</xr:TypeId>
+				<xr:ValueId>c7de9d66-5914-4365-8691-2ef4f8b75964</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="AccountingRegisterList.Операции" category="List">
+				<xr:TypeId>40e1713a-1465-4796-ba0e-58eef716a4e8</xr:TypeId>
+				<xr:ValueId>6c671785-ea6d-41d3-8e14-f0b61baacf10</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="AccountingRegisterRecordSet.Операции" category="RecordSet">
+				<xr:TypeId>9669bac9-ce9c-4b03-9492-0a130188890f</xr:TypeId>
+				<xr:ValueId>888ea4b2-7dfe-4208-a6c4-b94ba709d2eb</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="AccountingRegisterRecordKey.Операции" category="RecordKey">
+				<xr:TypeId>cacf1b65-8f1c-4db9-b313-4ef6ec13a7c3</xr:TypeId>
+				<xr:ValueId>55af6c47-5031-47a7-8c3c-0b291df2bc57</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="AccountingRegisterExtDimensions.Операции" category="ExtDimensions">
+				<xr:TypeId>95ce954c-6c38-4121-8e07-0aa639318104</xr:TypeId>
+				<xr:ValueId>7271752f-6164-4bb8-94c7-6116473acc2c</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Операции</Name>
+			<ChartOfAccounts>ChartOfAccounts.Счета</ChartOfAccounts>
+			<Correspondence>false</Correspondence>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Dimension uuid="dd8347b8-f01d-44ca-83c2-ee4ba8a01421">
+				<Properties>
+					<Name>Организация</Name>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Товары</v8:Type>
+					</Type>
+					<Balance>false</Balance>
+				</Properties>
+			</Dimension>
+			<Resource uuid="b2ddcc7b-4026-487e-9acb-f8089a09c918">
+				<Properties>
+					<Name>Сумма</Name>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+					<Balance>false</Balance>
+				</Properties>
+			</Resource>
+			<Resource uuid="37a2d2eb-7a8c-4fda-bd25-b07937eb8d6e">
+				<Properties>
+					<Name>Количество</Name>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+					<Balance>false</Balance>
+				</Properties>
+			</Resource>
+		</ChildObjects>
+	</AccountingRegister>
+</MetaDataObject>

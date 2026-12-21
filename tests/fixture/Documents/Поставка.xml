@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Document uuid="7a02b157-a3d7-4102-a470-f3272f7be292">
+		<InternalInfo>
+			<xr:GeneratedType name="DocumentObject.Поставка" category="Object">
+				<xr:TypeId>c1da66c8-c6ca-43e5-8f3b-9e3b61c74fb3</xr:TypeId>
+				<xr:ValueId>46ff8b02-2a35-4881-affc-f0bb9ac2d7b5</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentRef.Поставка" category="Ref">
+				<xr:TypeId>1ba2d1d2-8672-4f7c-a282-780777f9398a</xr:TypeId>
+				<xr:ValueId>825e6463-35b5-4160-b634-a21c0f6c2e0c</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentSelection.Поставка" category="Selection">
+				<xr:TypeId>3fe8f668-4b87-44ce-80d0-a2513343436d</xr:TypeId>
+				<xr:ValueId>6717b4f9-3fc1-4c4b-98dd-f7700d5c3727</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentList.Поставка" category="List">
+				<xr:TypeId>fe89448c-bcb4-46df-9f79-61cf6cbaf836</xr:TypeId>
+				<xr:ValueId>d73c9969-d604-4de9-a347-d4d3bdab4e74</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentManager.Поставка" category="Manager">
+				<xr:TypeId>366000b5-6dca-4ce9-9a6e-2ae657de86e1</xr:TypeId>
+				<xr:ValueId>596f371d-60d2-4f8f-ad35-20c244f8d575</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Поставка</Name>
+			<NumberLength>12</NumberLength>
+			<NumberType>String</NumberType>
+			<Autonumbering>true</Autonumbering>
+			<CheckUnique>true</CheckUnique>
+			<Posting>Allow</Posting>
+			<RealTimePosting>Allow</RealTimePosting>
+			<RegisterRecordsDeletion>AutoDelete</RegisterRecordsDeletion>
+			<RegisterRecordsWritingOnPost>WriteModified</RegisterRecordsWritingOnPost>
+			<RegisterRecords>
+				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.Остатки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.Скидки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CalculationRegister.Расчеты</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">AccountingRegister.Проводки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">AccountingRegister.Операции</xr:Item>
+			</RegisterRecords>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Attribute uuid="0cfa1851-6999-483a-a987-d2d5d1d39de0">
+				<Properties>
+					<Name>Комментарий</Name>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>80</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Properties>
+			</Attribute>
+			<TabularSection uuid="0b411841-13f9-4744-ae48-5f447295e197">
+				<InternalInfo>
+					<xr:GeneratedType name="DocumentTabularSection.Поставка.Товары" category="TabularSection">
+						<xr:TypeId>3399f810-dc23-435f-8d76-04d48e40d19e</xr:TypeId>
+						<xr:ValueId>a39a3f2c-fdb0-4fb3-8086-3c004e3bb87c</xr:ValueId>
+					</xr:GeneratedType>
+					<xr:GeneratedType name="DocumentTabularSectionRow.Поставка.Товары" category="TabularSectionRow">
+						<xr:TypeId>e33e861e-5936-41fa-93e1-f8b5f02152e5</xr:TypeId>
+						<xr:ValueId>e00e03d0-a4ce-49ac-bf7e-fc015fdeb8e3</xr:ValueId>
+					</xr:GeneratedType>
+				</InternalInfo>
+				<Properties>
+					<Name>Товары</Name>
+					<LineNumberLength>5</LineNumberLength>
+				</Properties>
+				<ChildObjects>
+					<Attribute uuid="25df6621-598a-481b-8088-a79c48574b58">
+						<Properties>
+							<Name>Количество</Name>
+							<Type>
+								<v8:Type>xs:decimal</v8:Type>
+								<v8:NumberQualifiers>
+									<v8:Digits>15</v8:Digits>
+									<v8:FractionDigits>2</v8:FractionDigits>
+									<v8:AllowedSign>Any</v8:AllowedSign>
+								</v8:NumberQualifiers>
+							</Type>
+						</Properties>
+					</Attribute>
+				</ChildObjects>
+			</TabularSection>
+		</ChildObjects>
+	</Document>
+</MetaDataObject>

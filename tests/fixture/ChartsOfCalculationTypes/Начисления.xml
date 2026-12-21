@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<ChartOfCalculationTypes uuid="0304b09c-b044-42af-a445-f902fdc6d4f2">
+		<InternalInfo>
+			<xr:GeneratedType name="ChartOfCalculationTypesObject.Начисления" category="Object">
+				<xr:TypeId>30e016c2-6712-44e1-b1d2-9dd31091d3aa</xr:TypeId>
+				<xr:ValueId>80b44aa0-6504-4ad9-92fc-b3eb7c086b1d</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfCalculationTypesRef.Начисления" category="Ref">
+				<xr:TypeId>503fb49a-b02d-4afe-b79e-fec446200251</xr:TypeId>
+				<xr:ValueId>521bf92f-5b6c-4b34-a63a-0dc0d464891e</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfCalculationTypesSelection.Начисления" category="Selection">
+				<xr:TypeId>00917957-3b12-4b43-b42f-1c7bc7a3b071</xr:TypeId>
+				<xr:ValueId>1729b28f-c630-4989-8246-2e793d0933df</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfCalculationTypesList.Начисления" category="List">
+				<xr:TypeId>ba075b58-ddc0-4c8d-af03-75b8393c9ce3</xr:TypeId>
+				<xr:ValueId>ecd15fb4-b72f-4a78-b793-df9b63436a7c</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="ChartOfCalculationTypesManager.Начисления" category="Manager">
+				<xr:TypeId>bbcd1fdb-9008-4ea0-99ac-daa44bc2d274</xr:TypeId>
+				<xr:ValueId>c65ada9a-b866-4f9c-b327-0cfadfc7478e</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DisplacingCalculationTypes.Начисления" category="DisplacingCalculationTypes">
+				<xr:TypeId>d5683398-1894-4325-a7b1-4fe73cd23cc1</xr:TypeId>
+				<xr:ValueId>6790eab7-3f00-470f-ab19-2197de632b18</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DisplacingCalculationTypesRow.Начисления" category="DisplacingCalculationTypesRow">
+				<xr:TypeId>434b6585-4266-421b-a97e-183111a34deb</xr:TypeId>
+				<xr:ValueId>50fc5d4f-8229-4f56-9ffa-2333b5f44ab1</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BaseCalculationTypes.Начисления" category="BaseCalculationTypes">
+				<xr:TypeId>3c69d5d8-6a5f-4a18-b57c-7f8971bf57ec</xr:TypeId>
+				<xr:ValueId>cfa9a897-038f-4ab0-b138-25956669c65b</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BaseCalculationTypesRow.Начисления" category="BaseCalculationTypesRow">
+				<xr:TypeId>a04b296c-5637-4adc-8e13-2959c45f89bb</xr:TypeId>
+				<xr:ValueId>330ca410-9f90-4cc2-b7f7-1775bdbadbdc</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="LeadingCalculationTypes.Начисления" category="LeadingCalculationTypes">
+				<xr:TypeId>7b50f44a-fce0-4404-b45d-3368f8196b6e</xr:TypeId>
+				<xr:ValueId>6594d005-523f-4077-9306-ecdea6aa12bc</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="LeadingCalculationTypesRow.Начисления" category="LeadingCalculationTypesRow">
+				<xr:TypeId>5ea675b4-d85b-4fc0-81bf-4714fe61e31f</xr:TypeId>
+				<xr:ValueId>69e68512-023f-4767-9b4b-1013aa397a74</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Начисления</Name>
+			<CodeLength>5</CodeLength>
+			<DescriptionLength>60</DescriptionLength>
+			<DependenceOnCalculationTypes>OnActionPeriod</DependenceOnCalculationTypes>
+			<ActionPeriodUse>true</ActionPeriodUse>
+			<BaseCalculationTypes>
+				<xr:Item xsi:type="xr:MDObjectRef">ChartOfCalculationTypes.Начисления</xr:Item>
+			</BaseCalculationTypes>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects/>
+	</ChartOfCalculationTypes>
+</MetaDataObject>

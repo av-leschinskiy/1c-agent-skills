@@ -27,6 +27,12 @@ class Objects(unittest.TestCase):
             token = (os.environ["ONEC_USER"] + ":" + os.getenv("ONEC_PASSWORD", "")).encode()
             cls.headers["Authorization"] = "Basic " + base64.b64encode(token).decode()
 
+    def setUp(self):
+        if any(os.getenv(flag) == "1" for flag in ("ONEC_WRITE_FIXTURE", "ONEC_EXTENDED_FIXTURE")):
+            schema = self.tool("describe_type", name="Справочник.Товары")
+            self.assertIn("МаркерТестаMCP22", {field["name"] for field in schema["fields"]},
+                          "Writes require the disposable configuration from tests/fixture")
+
     def request(self, path="mcp", body=None, status=200, **headers):
         connection = http.client.HTTPSConnection if self.url.scheme == "https" else http.client.HTTPConnection
         client = connection(self.url.hostname, self.url.port, timeout=30)
@@ -112,6 +118,112 @@ class Objects(unittest.TestCase):
         for tool, path in [("find_types", "types"), ("find_registers", "registers")]:
             self.assertEqual(self.tool(tool, q=".", limit=2), self.request(path + "?q=.&limit=2"))
 
+    @unittest.skipUnless(os.getenv("ONEC_WRITE_FIXTURE") == "1" and os.getenv("ONEC_FIXTURE_READER"),
+                         "requires disposable fixture with a read-only account")
+    def test_read_only(self):
+        name = "MCP-" + uuid.uuid4().hex[:10]
+        args = dict(type="Справочник.Товары", header={"Наименование": name}, tables={})
+        account = os.environ["ONEC_FIXTURE_READER"] + ":" + os.environ["ONEC_READER_PASSWORD"]
+        self.headers = {**self.headers, "Authorization": "Basic " + base64.b64encode(account.encode()).decode()}
+        schema = self.tool("describe_type", name=args["type"])
+        self.assertFalse(schema["operations"]["create"]["allowed"])
+        error = self.tool("create_object", "forbidden", **args)
+        self.assertEqual(self.request("object", args, status=403), error)
+        self.assertEqual(self.tool("find_objects", type=args["type"], q=name)["items"], [])
+
+    @unittest.skipUnless(os.getenv("ONEC_WRITE_FIXTURE") == "1", "requires disposable fixture")
+    def test_object_conflict(self):
+        first = {"Количество": 10}
+        doc = self.create("Документ.Поставка", {"Дата": "2026-01-01T00:00:00"}, Товары=[first])
+        a = self.tool("read_object", **doc)
+        b = self.tool("read_object", **doc)
+        self.assertTrue(a["version"])
+        self.assertEqual(a["version"], b["version"])
+        rows = [first, {"Количество": 5}]
+        self.tool("update_object", **doc, expectedVersion=b["version"], tables={"Товары": rows})
+        saved = self.tool("read_object", **doc)
+        self.assertNotEqual(saved["version"], a["version"])
+        stale = dict(**doc, expectedVersion=a["version"])
+        update = dict(**stale, tables={"Товары": [{"Количество": 11}]})
+        error = self.tool("update_object", "conflict", **update)
+        self.assertEqual(self.request("object/update", update, status=409), error)
+        self.tool("post_document", "conflict", **stale)
+        self.tool("unpost_document", "conflict", **stale)
+        self.tool("set_deletion_mark", "conflict", **stale, marked=True)
+        fresh = self.tool("read_object", **doc)
+        self.assertEqual(fresh["version"], saved["version"])
+        self.assertEqual([r["Количество"] for r in fresh["tables"]["Товары"]], [10, 5])
+        rows[0]["Количество"] = 11
+        self.tool("update_object", **doc, expectedVersion=fresh["version"], tables={"Товары": rows})
+        self.assertEqual([r["Количество"] for r in self.tool("read_object", **doc)["tables"]["Товары"]], [11, 5])
+
+    @unittest.skipUnless(os.getenv("ONEC_WRITE_FIXTURE") == "1", "requires disposable fixture")
+    def test_history_with_partial_filter(self):
+        products = [self.create("Справочник.Товары", {"Наименование": "MCP-" + uuid.uuid4().hex[:10]})["id"]
+                    for _ in range(3)]
+        name = "РегистрСведений.Цены"
+        for product in products:
+            self.tool("write_register", name=name, period="2099-01-01", dimensions={"Номенклатура": product},
+                      values={"Цена": 10})
+        query = dict(name=name, dimensions={}, mode="history", limit=1)
+        found = []
+        for _ in range(3):
+            page = self.tool("read_register", **query)
+            found.append(page["items"][0]["dimensions"]["Номенклатура"])
+            if page["hasMore"]:
+                query["cursor"] = page["nextCursor"]
+        self.assertCountEqual(found, products)
+        for product in products:
+            self.tool("delete_register_record", name=name, period="2099-01-01", dimensions={"Номенклатура": product})
+
+    @unittest.skipUnless(os.getenv("ONEC_WRITE_FIXTURE") == "1", "requires disposable fixture")
+    def test_pages_and_compact(self):
+        dt = "2026-01-01T00:00:00"
+        key = dict(name="РегистрНакопления.Остатки", recorder=self.create("Документ.Поставка", {"Дата": dt}))
+        product = self.create("Справочник.Товары", {"Наименование": "MCP-" + uuid.uuid4().hex[:10]})
+        fields = dict(Период=dt, Номенклатура=product["id"], ВидДвижения="Приход")
+        original = self.apply_changes(key, {"add": [dict(fields, Количество=i) for i in range(1, 121)]})
+        history = dict(name=key["name"], mode="history", dimensions={"Номенклатура": product["id"]})
+        page = self.tool("read_register", **history, limit=100)
+        tail = self.tool("read_register", **history, cursor=page["nextCursor"], limit=30)
+        self.assertFalse(tail["hasMore"])
+        self.assertEqual(sorted(r["values"]["Количество"] for r in page["items"] + tail["items"]), list(range(1, 121)))
+        self.tool("read_register", "invalid_data", **history, cursor="bad")
+        page = self.tool("read_register_set", **key, limit=100)
+        self.assertEqual(len(page["items"]), 100)
+        self.assertEqual(page["total"], 120)
+        self.tool("read_register", "invalid_data", **history, cursor={})
+        self.tool("read_register_set", "invalid_data", **key, after=0, limit=10)
+        self.tool("read_register_set", "invalid_data", **key, limit=101)
+        self.assertTrue(page["hasMore"])
+        continuation = dict(**key, limit=30, after=page["nextAfter"], version=page["version"])
+        self.tool("read_register_set", "invalid_data", **dict(continuation, after=121))
+        tail = self.request("register/set/read", continuation)
+        self.assertFalse(tail["hasMore"])
+        self.assertEqual(page["items"] + tail["items"], original["items"])
+        self.tool("read_register_set", "invalid_data", **key, after=1, limit=5)
+        changes = {"update": [{"line": 1, "fields": {"Количество": 999}}]}
+        args = dict(**key, version=page["version"], changes=changes, compact=True)
+        preview = self.tool("preview_register_set", **args)
+        self.assertEqual(preview["preview"], self.tool("preview_register_set", **dict(args, compact=False))["preview"])
+        self.assertEqual(preview["updated"], [{"line": 1, "before": {"Количество": 1}, "after": {"Количество": 999}}])
+        self.assertLess(len(json.dumps(preview)), 1000)
+        saved = self.tool("write_register_set", **args, preview=preview["preview"])
+        self.assertEqual(saved["total"], 120)
+        self.assertNotIn("items", saved)
+        self.tool("read_register_set", "conflict", **continuation)
+        self.tool("write_register_set", "conflict", **args, preview=preview["preview"])
+        mixed = dict(args, version=saved["version"], changes={
+            "delete": [1], "update": [{"line": 2, "fields": {"Количество": 23}}],
+            "add": [dict(fields, Количество=10)]})
+        preview = self.tool("preview_register_set", **mixed)
+        self.assertEqual(preview["updated"], [{"line": 2, "before": {"Количество": 2}, "after": {"Количество": 23}}])
+        self.assertEqual(preview["deleted"][0]["fields"]["Количество"], 999)
+        self.assertEqual(preview["added"][0]["fields"]["Количество"], 10)
+        replaced = self.tool("preview_register_set", **dict(mixed, changes={"replace": []}))
+        self.assertEqual(len(replaced["before"]), 120)
+        self.assertFalse(replaced["after"])
+
     @unittest.skipUnless(os.getenv("ONEC_WRITE_FIXTURE") == "1", "requires disposable fixture")
     def test_write_cycle(self):
         cat, doc = "Справочник.Товары", "Документ.Поставка"
@@ -158,6 +270,8 @@ class Objects(unittest.TestCase):
         self.assertEqual(page["items"][0]["values"]["Цена"], 40)
         older = self.tool("read_register", **price, mode="history", before=page["nextBefore"])
         self.assertEqual([r["values"]["Цена"] for r in older["items"]], [20])
+        self.assertEqual(self.tool("read_register", **price, mode="history", cursor=page["nextCursor"]), older)
+        self.tool("read_register", "invalid_data", **price, mode="history", cursor=page["nextCursor"], before=last)
         self.assertTrue(self.tool("delete_register_record", **price, period=last)["deleted"])
         self.assertEqual(self.tool("read_register", **price, mode="latest", at=last)["items"], older["items"])
         self.tool("delete_register_record", **price, period=first)
@@ -322,6 +436,15 @@ class Objects(unittest.TestCase):
                     for mode, dates in [("balance", {}), ("turnover", {"from": dt})]:
                         rows = self.tool("read_register", name=name, mode=mode, at=end, dimensions=dims, **dates)["items"]
                         self.assertEqual({r["account"]: r["values"]["Сумма"] for r in rows}[debit["id"]], 9)
+                second = self.create("Документ.Поставка", {"Дата": dt})
+                # Period and dimensions form a unique key in the information register.
+                extra = dict(fields, Период="2026-02-02T00:00:00") if field == "Цена" else fields
+                self.apply_changes(dict(name=name, recorder=second), {"add": [extra]})
+                query = dict(name=name, dimensions=dims, mode="history", limit=1)
+                page = self.tool("read_register", **query)
+                tail = self.tool("read_register", **query, cursor=page["nextCursor"])
+                self.assertFalse(tail["hasMore"])
+                self.assertCountEqual([p["items"][0]["recorder"] for p in (page, tail)], [doc, second])
                 self.assertEqual(self.apply_changes(key, {"delete": [1]})["items"], [])
 
 

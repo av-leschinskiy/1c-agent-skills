@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<InformationRegister uuid="14b62c0a-b698-4568-bec9-c81bef70ec82">
+		<InternalInfo>
+			<xr:GeneratedType name="InformationRegisterRecord.Скидки" category="Record">
+				<xr:TypeId>bd6e4a46-a3f7-4c09-acbb-58bcb87a3ae8</xr:TypeId>
+				<xr:ValueId>33a0ee6a-051e-4de9-a7d3-293a47cf7cd6</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterManager.Скидки" category="Manager">
+				<xr:TypeId>5599231e-827f-476e-b7e0-eff54b7bc749</xr:TypeId>
+				<xr:ValueId>98acf176-7221-4522-b59f-16f7e7698edd</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterSelection.Скидки" category="Selection">
+				<xr:TypeId>e587a8dc-27a6-4765-961d-bf164c1e5313</xr:TypeId>
+				<xr:ValueId>ae0fa0c9-983f-4462-bd08-82865810ab02</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterList.Скидки" category="List">
+				<xr:TypeId>1525e255-222a-4f3b-ac17-b8a8b3aa0b74</xr:TypeId>
+				<xr:ValueId>21c07586-9a3e-4085-b050-156dfc47d616</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordSet.Скидки" category="RecordSet">
+				<xr:TypeId>e144b6e8-a763-4373-8181-b72fbd3a3ccb</xr:TypeId>
+				<xr:ValueId>332111fc-4270-4f3f-ae4e-8796f604a450</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordKey.Скидки" category="RecordKey">
+				<xr:TypeId>111e83ab-4951-4c08-b8c7-dc902e713d38</xr:TypeId>
+				<xr:ValueId>949405b1-ea03-422a-af3c-21ccd1a8e370</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="InformationRegisterRecordManager.Скидки" category="RecordManager">
+				<xr:TypeId>447c7fb6-b122-4069-b30b-b0f30cb217d8</xr:TypeId>
+				<xr:ValueId>03d55f61-f038-41e1-b9e2-45079ff06659</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>Скидки</Name>
+			<InformationRegisterPeriodicity>Second</InformationRegisterPeriodicity>
+			<WriteMode>RecorderSubordinate</WriteMode>
+			<DataLockControlMode>Managed</DataLockControlMode>
+		</Properties>
+		<ChildObjects>
+			<Resource uuid="54117e1b-29be-4b98-8da0-7da7f1936dc1">
+				<Properties>
+					<Name>Цена</Name>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Properties>
+			</Resource>
+			<Dimension uuid="40486fea-1573-4a75-9d46-dedab4076f26">
+				<Properties>
+					<Name>Номенклатура</Name>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Товары</v8:Type>
+					</Type>
+					<MainFilter>true</MainFilter>
+				</Properties>
+			</Dimension>
+		</ChildObjects>
+	</InformationRegister>
+</MetaDataObject>
